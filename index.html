@@ -110,42 +110,42 @@ const KX_GO = { openai:"https://platform.openai.com/api-keys", gemini:"https://a
 const KX_T = {
  "es": {
   "h": "La clave de IA, explicada desde cero",
-  "lead": "Las apps del curso funcionan con tu propia clave. Se consigue en diez minutos y, con un límite de gasto, nunca pagarás más de lo que decidas. La clave se guarda solo en tu navegador y nunca pasa por un servidor del curso.",
+  "lead": "Las apps del curso funcionan con la clave de IA que facilita tu empresa. Quien gestiona la cuenta la crea en diez minutos y, con un límite de gasto, la empresa nunca paga más de lo que decida. La clave se guarda solo en tu navegador y nunca pasa por un servidor del curso. Si ya te la han dado, ve al último paso.",
   "whatH": "¿Qué es una clave de API?",
   "what": [
-   "Es una contraseña larga que te da una empresa de inteligencia artificial (OpenAI, Google o Anthropic) para que una aplicación pueda pedirle trabajo a su modelo en tu nombre. Piensa en ella como una tarjeta de prepago: la app la usa para encargar cada tarea y el proveedor te cobra solo lo que gastes, normalmente céntimos.",
+   "Es una contraseña larga que da una empresa de inteligencia artificial (OpenAI, Google o Anthropic) para que una aplicación pueda pedirle trabajo a su modelo en nombre de tu empresa. Piensa en ella como una tarjeta de prepago de empresa: la app la usa para encargar cada tarea y el proveedor cobra a la empresa solo lo que se gaste, normalmente céntimos.",
    "No es lo mismo que una suscripción a ChatGPT o a Claude. Esas cuotas mensuales sirven para chatear en su web y no incluyen el uso por API: la clave se crea y se paga aparte, en la plataforma para desarrolladores de cada empresa."
   ],
   "needH": "Qué necesitas",
   "need": [
-   "Una cuenta en la plataforma para desarrolladores de un proveedor",
-   "Un crédito de prepago pequeño (unos 5 €) o la capa gratuita de Gemini",
+   "Una cuenta de la empresa en la plataforma para desarrolladores de un proveedor",
+   "Un crédito de prepago pequeño (unos 5 €) o, solo para los ejemplos, la capa gratuita de Gemini",
    "Un límite de gasto mensual, fijado antes de crear la clave",
+   "Una clave por persona o por departamento, entregada por un canal seguro",
    "Diez minutos"
   ],
   "tabsAria": "Proveedor de IA",
-  "rec": "recomendado",
   "steps": {
    "openai": [
-    "Entra en [[https://platform.openai.com|platform.openai.com]] y crea una cuenta. Es la plataforma para desarrolladores, distinta de ChatGPT, aunque puedes usar el mismo correo.",
-    "En <b>Billing</b>, añade un método de pago y compra un crédito pequeño, por ejemplo 5 €. Es saldo de prepago: cuando se acaba, deja de funcionar sin cobrarte más.",
-    "En <b>Limits</b>, fija un límite de gasto mensual bajo. Así controlas lo que puedes gastar como mucho.",
-    "En <b>API keys</b>, pulsa <b>Create new secret key</b>. Empieza por <code>sk-</code>. Cópiala en ese momento: no se vuelve a mostrar.",
-    "Pégala en la app que vayas a usar y elige OpenAI y un modelo económico. Queda guardada en tu navegador."
+    "Entra en [[https://platform.openai.com|platform.openai.com]] y crea la cuenta de la empresa. Es la plataforma para desarrolladores, distinta de ChatGPT.",
+    "En <b>Billing</b>, añade un método de pago de la empresa y compra un crédito pequeño, por ejemplo 5 €. Es saldo de prepago: cuando se acaba, deja de funcionar sin cobrar más. Deja desactivada la recarga automática.",
+    "En <b>Limits</b>, fija un límite de gasto mensual bajo y un aviso por correo antes de llegar.",
+    "En <b>API keys</b>, pulsa <b>Create new secret key</b>: una por persona o por departamento, con un nombre que la identifique (por ejemplo, <code>pymia-compras</code>). Empieza por <code>sk-</code>. Cópiala en ese momento: no se vuelve a mostrar.",
+    "Entrégala en mano o con el gestor de contraseñas de la empresa, nunca por correo ni por chat. Quien la recibe la pega en la app y elige OpenAI y un modelo económico. Queda guardada en su navegador."
    ],
    "gemini": [
-    "Entra en [[https://aistudio.google.com/apikey|aistudio.google.com]] con tu cuenta de Google.",
-    "Acepta las condiciones y pulsa <b>Create API key</b>. Google ofrece una capa gratuita con límites de uso, suficiente para probar.",
-    "Copia la clave (empieza por <code>AIza</code>).",
-    "Si la usas mucho, la capa gratuita se queda corta: activa la facturación en Google Cloud y fija un presupuesto con alerta.",
-    "Pégala en la app y elige Google Gemini y un modelo."
+    "Entra en [[https://aistudio.google.com/apikey|aistudio.google.com]] con la cuenta de Google de la empresa.",
+    "Acepta las condiciones y pulsa <b>Create API key</b>. La capa gratuita tiene límites de uso y Google puede usar lo que envías para mejorar sus productos: sirve para probar los ejemplos, nunca con datos de la empresa.",
+    "Para trabajar con datos de la empresa, activa la facturación en Google Cloud y fija un presupuesto con alerta.",
+    "Copia la clave (empieza por <code>AIza</code>) y crea una por persona o por departamento.",
+    "Entrégala por un canal seguro. Quien la recibe la pega en la app y elige Google Gemini y un modelo."
    ],
    "anthropic": [
-    "Entra en [[https://console.anthropic.com|console.anthropic.com]] y crea una cuenta. Es distinta de la suscripción a Claude.",
+    "Entra en [[https://console.anthropic.com|console.anthropic.com]] y crea la cuenta de la empresa. Es distinta de la suscripción a Claude.",
     "En <b>Billing</b>, compra un crédito pequeño de prepago.",
     "En <b>Limits</b>, fija un límite de gasto mensual.",
-    "En <b>API keys</b>, pulsa <b>Create key</b> y cópiala (empieza por <code>sk-ant-</code>).",
-    "Pégala en la app y elige Anthropic Claude y un modelo."
+    "En <b>API keys</b>, pulsa <b>Create key</b>, una por persona o por departamento, y cópiala (empieza por <code>sk-ant-</code>).",
+    "Entrégala por un canal seguro. Quien la recibe la pega en la app y elige Anthropic Claude y un modelo."
    ]
   },
   "go": {
@@ -204,50 +204,50 @@ const KX_T = {
    "anthropic": "Tarifas estándar publicadas por Anthropic, consultadas el 25 de noviembre de 2026."
   },
   "costH": "¿Cuánto cuesta?",
-  "costP": "Se paga por uso. Con un modelo económico, la mayoría de tareas cuestan céntimos y, con el límite de gasto, nunca pagarás más de lo que hayas decidido.",
+  "costP": "Se paga por uso. Con un modelo económico, la mayoría de tareas cuestan céntimos y, con el límite de gasto, la empresa nunca paga más de lo que haya decidido.",
   "safeH": "¿Es seguro?",
   "safeP": "La clave se guarda solo en tu navegador, nunca en un servidor del curso. Si usas un ordenador compartido, bórrala de la app al terminar.",
   "leakH": "Si se te escapa",
-  "leakP": "No la pegues en chats, trabajos ni capturas. Si crees que alguien la ha visto, revócala en la web del proveedor y crea otra: la antigua deja de funcionar al momento."
+  "leakP": "No la pegues en chats, documentos ni capturas. Si crees que alguien la ha visto, avisa a quien gestiona la cuenta: la revoca en la web del proveedor y crea otra, y la antigua deja de funcionar al momento."
  },
  "en": {
   "h": "Your AI key, explained from scratch",
-  "lead": "The course apps run on your own key. It takes ten minutes to get one and, with a spending limit, you will never pay more than you decide. The key is stored only in your browser and never passes through a course server.",
+  "lead": "The course apps run on the AI key your company provides. Whoever manages the account creates it in ten minutes and, with a spending limit, the company never pays more than it decides. The key is stored only in your browser and never passes through a course server. If you have already been given one, go to the last step.",
   "whatH": "What is an API key?",
   "what": [
-   "It is a long password that an artificial intelligence company (OpenAI, Google or Anthropic) gives you so that an application can ask its model to do work on your behalf. Think of it as a prepaid card: the app uses it to commission each task and the provider charges you only for what you use, usually a few cents.",
+   "It is a long password that an artificial intelligence company (OpenAI, Google or Anthropic) issues so that an application can ask its model to do work on behalf of your company. Think of it as a company prepaid card: the app uses it to commission each task and the provider charges the company only for what is used, usually a few cents.",
    "It is not the same as a ChatGPT or Claude subscription. Those monthly fees are for chatting on their website and do not include API usage: the key is created and paid for separately, on each company's developer platform."
   ],
   "needH": "What you need",
   "need": [
-   "An account on a provider's developer platform",
-   "A small prepaid credit (about €5) or Gemini's free tier",
+   "A company account on a provider's developer platform",
+   "A small prepaid credit (about €5) or, for the examples only, Gemini’s free tier",
    "A monthly spending limit, set before you create the key",
+   "One key per person or department, handed over through a secure channel",
    "Ten minutes"
   ],
   "tabsAria": "AI provider",
-  "rec": "recommended",
   "steps": {
    "openai": [
-    "Go to [[https://platform.openai.com|platform.openai.com]] and create an account. It is the developer platform, separate from ChatGPT, although you can use the same email.",
-    "Under <b>Billing</b>, add a payment method and buy a small credit, for example €5. It is prepaid balance: when it runs out, the key stops working without charging you more.",
-    "Under <b>Limits</b>, set a low monthly spending limit. That way you control the most you can spend.",
-    "Under <b>API keys</b>, click <b>Create new secret key</b>. It starts with <code>sk-</code>. Copy it right away: it is not shown again.",
-    "Paste it into the app you are going to use and choose OpenAI and an inexpensive model. It stays stored in your browser."
+    "Go to [[https://platform.openai.com|platform.openai.com]] and create the company account. It is the developer platform, separate from ChatGPT.",
+    "Under <b>Billing</b>, add a company payment method and buy a small credit, for example €5. It is prepaid balance: when it runs out, the key stops working without charging more. Leave auto recharge off.",
+    "Under <b>Limits</b>, set a low monthly spending limit and an email alert before it is reached.",
+    "Under <b>API keys</b>, click <b>Create new secret key</b>: one per person or department, with a name that identifies it (for example, <code>pymia-purchasing</code>). It starts with <code>sk-</code>. Copy it right away: it is not shown again.",
+    "Hand it over in person or through the company password manager, never by email or chat. Whoever receives it pastes it into the app and chooses OpenAI and an inexpensive model. It stays stored in their browser."
    ],
    "gemini": [
-    "Go to [[https://aistudio.google.com/apikey|aistudio.google.com]] with your Google account.",
-    "Accept the terms and click <b>Create API key</b>. Google offers a free tier with usage limits, enough to try things out.",
-    "Copy the key (it starts with <code>AIza</code>).",
-    "If you use it a lot, the free tier falls short: enable billing in Google Cloud and set a budget with an alert.",
-    "Paste it into the app and choose Google Gemini and a model."
+    "Go to [[https://aistudio.google.com/apikey|aistudio.google.com]] with the company Google account.",
+    "Accept the terms and click <b>Create API key</b>. The free tier has usage limits and Google may use what you send to improve its products: use it to try the examples, never with company data.",
+    "To work with company data, enable billing in Google Cloud and set a budget with an alert.",
+    "Copy the key (it starts with <code>AIza</code>) and create one per person or department.",
+    "Hand it over through a secure channel. Whoever receives it pastes it into the app and chooses Google Gemini and a model."
    ],
    "anthropic": [
-    "Go to [[https://console.anthropic.com|console.anthropic.com]] and create an account. It is separate from the Claude subscription.",
+    "Go to [[https://console.anthropic.com|console.anthropic.com]] and create the company account. It is separate from the Claude subscription.",
     "Under <b>Billing</b>, buy a small prepaid credit.",
     "Under <b>Limits</b>, set a monthly spending limit.",
-    "Under <b>API keys</b>, click <b>Create key</b> and copy it (it starts with <code>sk-ant-</code>).",
-    "Paste it into the app and choose Anthropic Claude and a model."
+    "Under <b>API keys</b>, click <b>Create key</b>, one per person or department, and copy it (it starts with <code>sk-ant-</code>).",
+    "Hand it over through a secure channel. Whoever receives it pastes it into the app and chooses Anthropic Claude and a model."
    ]
   },
   "go": {
@@ -306,50 +306,50 @@ const KX_T = {
    "anthropic": "Standard prices published by Anthropic, checked on 25 November 2026."
   },
   "costH": "How much does it cost?",
-  "costP": "You pay for what you use. With an inexpensive model most tasks cost a few cents, and with the spending limit you will never pay more than you have decided.",
+  "costP": "You pay for usage. With an inexpensive model, most tasks cost a few cents and, with the spending limit, the company never pays more than it has decided.",
   "safeH": "Is it safe?",
   "safeP": "The key is stored only in your browser, never on a course server. If you use a shared computer, delete it from the app when you finish.",
   "leakH": "If it leaks",
-  "leakP": "Do not paste it into chats, assignments or screenshots. If you think someone has seen it, revoke it on the provider's website and create a new one: the old one stops working immediately."
+  "leakP": "Do not paste it into chats, documents or screenshots. If you think someone has seen it, tell whoever manages the account: they revoke it on the provider’s website and create another, and the old one stops working immediately."
  },
  "pt": {
   "h": "A chave de IA, explicada do zero",
-  "lead": "As apps do curso funcionam com a tua própria chave. Obtém-se em dez minutos e, com um limite de gastos, nunca pagarás mais do que decidires. A chave fica guardada apenas no teu navegador e nunca passa por um servidor do curso.",
+  "lead": "As apps do curso funcionam com a chave de IA que a sua empresa fornece. Quem gere a conta cria-a em dez minutos e, com um limite de gastos, a empresa nunca paga mais do que decidir. A chave fica guardada apenas no seu navegador e nunca passa por um servidor do curso. Se já lha deram, vá para o último passo.",
   "whatH": "O que é uma chave de API?",
   "what": [
-   "É uma palavra-passe longa que uma empresa de inteligência artificial (OpenAI, Google ou Anthropic) te dá para que uma aplicação possa pedir trabalho ao modelo dela em teu nome. Pensa nela como um cartão pré-pago: a app usa-a para encomendar cada tarefa e o fornecedor cobra-te apenas o que gastares, normalmente cêntimos.",
+   "É uma palavra-passe longa que uma empresa de inteligência artificial (OpenAI, Google ou Anthropic) emite para que uma aplicação possa pedir trabalho ao seu modelo em nome da sua empresa. Pense nela como um cartão pré-pago da empresa: a app usa-a para encomendar cada tarefa e o fornecedor cobra à empresa apenas o que se gastar, normalmente cêntimos.",
    "Não é o mesmo que uma subscrição do ChatGPT ou do Claude. Essas mensalidades servem para conversar no site deles e não incluem o uso por API: a chave cria-se e paga-se à parte, na plataforma de programadores de cada empresa."
   ],
   "needH": "O que precisas",
   "need": [
-   "Uma conta na plataforma de programadores de um fornecedor",
-   "Um pequeno crédito pré-pago (cerca de 5 €) ou o nível gratuito do Gemini",
+   "Uma conta da empresa na plataforma de desenvolvedores de um fornecedor",
+   "Um crédito pré-pago pequeno (cerca de 5 €) ou, apenas para os exemplos, o nível gratuito do Gemini",
    "Um limite de gastos mensal, definido antes de criar a chave",
+   "Uma chave por pessoa ou por departamento, entregue por um canal seguro",
    "Dez minutos"
   ],
   "tabsAria": "Fornecedor de IA",
-  "rec": "recomendado",
   "steps": {
    "openai": [
-    "Entra em [[https://platform.openai.com|platform.openai.com]] e cria uma conta. É a plataforma de programadores, diferente do ChatGPT, embora possas usar o mesmo e-mail.",
-    "Em <b>Billing</b>, adiciona um método de pagamento e compra um pequeno crédito, por exemplo 5 €. É saldo pré-pago: quando acaba, deixa de funcionar sem te cobrar mais.",
-    "Em <b>Limits</b>, define um limite de gastos mensal baixo. Assim controlas o máximo que podes gastar.",
-    "Em <b>API keys</b>, carrega em <b>Create new secret key</b>. Começa por <code>sk-</code>. Copia-a nesse momento: não volta a ser mostrada.",
-    "Cola-a na app que vais usar e escolhe a OpenAI e um modelo económico. Fica guardada no teu navegador."
+    "Entre em [[https://platform.openai.com|platform.openai.com]] e crie a conta da empresa. É a plataforma de desenvolvedores, diferente do ChatGPT.",
+    "Em <b>Billing</b>, adicione um método de pagamento da empresa e compre um crédito pequeno, por exemplo 5 €. É saldo pré-pago: quando acaba, deixa de funcionar sem cobrar mais. Deixe o carregamento automático desativado.",
+    "Em <b>Limits</b>, defina um limite de gastos mensal baixo e um aviso por e-mail antes de o atingir.",
+    "Em <b>API keys</b>, clique em <b>Create new secret key</b>: uma por pessoa ou por departamento, com um nome que a identifique (por exemplo, <code>pymia-compras</code>). Começa por <code>sk-</code>. Copie-a nesse momento: não volta a ser mostrada.",
+    "Entregue-a em mão ou com o gestor de palavras-passe da empresa, nunca por e-mail nem por chat. Quem a recebe cola-a na app e escolhe a OpenAI e um modelo económico. Fica guardada no navegador dessa pessoa."
    ],
    "gemini": [
-    "Entra em [[https://aistudio.google.com/apikey|aistudio.google.com]] com a tua conta Google.",
-    "Aceita as condições e carrega em <b>Create API key</b>. A Google oferece um nível gratuito com limites de uso, suficiente para experimentar.",
-    "Copia a chave (começa por <code>AIza</code>).",
-    "Se a usares muito, o nível gratuito não chega: ativa a faturação no Google Cloud e define um orçamento com alerta.",
-    "Cola-a na app e escolhe o Google Gemini e um modelo."
+    "Entre em [[https://aistudio.google.com/apikey|aistudio.google.com]] com a conta Google da empresa.",
+    "Aceite as condições e clique em <b>Create API key</b>. O nível gratuito tem limites de utilização e a Google pode usar o que envia para melhorar os seus produtos: serve para experimentar os exemplos, nunca com dados da empresa.",
+    "Para trabalhar com dados da empresa, ative a faturação no Google Cloud e defina um orçamento com alerta.",
+    "Copie a chave (começa por <code>AIza</code>) e crie uma por pessoa ou por departamento.",
+    "Entregue-a por um canal seguro. Quem a recebe cola-a na app e escolhe Google Gemini e um modelo."
    ],
    "anthropic": [
-    "Entra em [[https://console.anthropic.com|console.anthropic.com]] e cria uma conta. É diferente da subscrição do Claude.",
-    "Em <b>Billing</b>, compra um pequeno crédito pré-pago.",
-    "Em <b>Limits</b>, define um limite de gastos mensal.",
-    "Em <b>API keys</b>, carrega em <b>Create key</b> e copia-a (começa por <code>sk-ant-</code>).",
-    "Cola-a na app e escolhe o Anthropic Claude e um modelo."
+    "Entre em [[https://console.anthropic.com|console.anthropic.com]] e crie a conta da empresa. É diferente da subscrição do Claude.",
+    "Em <b>Billing</b>, compre um crédito pré-pago pequeno.",
+    "Em <b>Limits</b>, defina um limite de gastos mensal.",
+    "Em <b>API keys</b>, clique em <b>Create key</b>, uma por pessoa ou por departamento, e copie-a (começa por <code>sk-ant-</code>).",
+    "Entregue-a por um canal seguro. Quem a recebe cola-a na app e escolhe Anthropic Claude e um modelo."
    ]
   },
   "go": {
@@ -408,11 +408,11 @@ const KX_T = {
    "anthropic": "Preços padrão publicados pela Anthropic, consultados a 25 de novembro de 2026."
   },
   "costH": "Quanto custa?",
-  "costP": "Paga-se pelo uso. Com um modelo económico, a maioria das tarefas custa cêntimos e, com o limite de gastos, nunca pagarás mais do que decidiste.",
+  "costP": "Paga-se pelo uso. Com um modelo económico, a maioria das tarefas custa cêntimos e, com o limite de gastos, a empresa nunca paga mais do que decidiu.",
   "safeH": "É seguro?",
   "safeP": "A chave fica guardada apenas no teu navegador, nunca num servidor do curso. Se usares um computador partilhado, apaga-a da app ao terminar.",
   "leakH": "Se se te escapar",
-  "leakP": "Não a coles em chats, trabalhos ou capturas de ecrã. Se achares que alguém a viu, revoga-a no site do fornecedor e cria outra: a antiga deixa de funcionar de imediato."
+  "leakP": "Não a cole em chats, documentos ou capturas de ecrã. Se achar que alguém a viu, avise quem gere a conta: revoga-a no site do fornecedor e cria outra, e a antiga deixa de funcionar de imediato."
  }
 };
 let kxProv = "openai";
@@ -428,7 +428,7 @@ function kxRender(lg, refocus){
     <div><h3>${K.whatH}</h3>${K.what.map(p => `<p>${p}</p>`).join("")}</div>
     <div class="kx-need"><h3>${K.needH}</h3><ul>${K.need.map(i => `<li>${i}</li>`).join("")}</ul></div>
   </div>
-  <div class="kx-tabs" role="tablist" aria-label="${K.tabsAria}">${P.map(p => `<button type="button" role="tab" id="kx-t-${p}" aria-controls="kx-g" aria-selected="${p === kxProv}" tabindex="${p === kxProv ? 0 : -1}" data-p="${p}">${N[p]}${p === "openai" ? ` <small>${K.rec}</small>` : ""}</button>`).join("")}</div>
+  <div class="kx-tabs" role="tablist" aria-label="${K.tabsAria}">${P.map(p => `<button type="button" role="tab" id="kx-t-${p}" aria-controls="kx-g" aria-selected="${p === kxProv}" tabindex="${p === kxProv ? 0 : -1}" data-p="${p}">${N[p]}</button>`).join("")}</div>
   <div class="kx-guide" role="tabpanel" id="kx-g" aria-labelledby="kx-t-${kxProv}">
     <ol>${K.steps[kxProv].map(s => `<li><div>${lnk(s)}</div></li>`).join("")}</ol>
     <a class="kx-go" href="${KX_GO[kxProv]}" target="_blank" rel="noopener">${K.go[kxProv]}${sr}</a>
