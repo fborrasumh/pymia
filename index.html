@@ -25,6 +25,55 @@ main{max-width:1100px;margin:0 auto;padding:10px 18px 60px}section{scroll-margin
 .app .lbl{font:700 11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin:12px 0 2px}.app p{margin:0}.app .btn{margin-top:auto;align-self:flex-start;margin-top:14px}
 .btn{display:inline-block;background:var(--brasa);color:#fff!important;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 16px}.btn:focus-visible,a:focus-visible{outline:3px solid #1F6FB2;outline-offset:2px}
 footer{border-top:1px solid var(--linea);margin-top:50px;padding-top:18px;color:var(--gris);font-size:14px}
+/* CLAVE DE IA: explicada desde cero y elección de modelo (adaptado de fborrasumh.github.io/oraculo/#clave) */
+.kx{--kx-ink:var(--text,#1a1916);--kx-acc:var(--accent,#1a4fd8);--kx-surf:var(--surface,#fff);--kx-line:var(--border,#e4e3df);--kx-muted:var(--muted,#7a7872);--kx-bg:var(--bg,#f7f7f5);--kx-head:'Sora',sans-serif;color:var(--kx-ink)}
+.kx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kx h3{font-family:var(--kx-head);font-size:1.15rem;font-weight:800;margin:0 0 10px;color:var(--kx-ink)}
+.kx-what{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-bottom:34px}
+.kx-what p{font-size:15px;margin:0 0 10px}
+.kx-need{background:var(--kx-surf);border:1px solid var(--kx-line);border-radius:12px;padding:18px 20px;align-self:start}
+.kx-need ul{margin:0;padding-left:20px;font-size:14px;color:inherit}
+.kx-need li{margin-bottom:6px}
+.kx-tabs{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--kx-ink);border-radius:10px;overflow:hidden;margin:0 0 14px;background:var(--kx-surf)}
+.kx-tabs button{font:600 14px/1 inherit;font-family:inherit;padding:11px 16px;border:0;background:none;color:var(--kx-ink);cursor:pointer}
+.kx-tabs button+button{border-left:1.5px solid var(--kx-ink)}
+.kx-tabs button[aria-selected=true],.kx-tabs button[aria-pressed=true]{background:var(--kx-ink);color:var(--kx-surf)}
+.kx-tabs small{font-weight:400;opacity:.8}
+.kx-guide{background:var(--kx-surf);border:1px solid var(--kx-line);border-radius:12px;padding:6px 22px 18px;margin-bottom:44px}
+.kx-guide ol{list-style:none;margin:0;padding:0;counter-reset:kxp;color:inherit}
+.kx-guide li{counter-increment:kxp;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;margin:0;border-bottom:1px solid var(--kx-line);font-size:14.5px}
+.kx-guide li::before{content:counter(kxp);width:30px;height:30px;border-radius:50%;border:1.5px solid var(--kx-ink);display:grid;place-items:center;font:800 .9rem/1 var(--kx-head)}
+.kx-go{display:inline-block;margin-top:14px;font-weight:600;color:var(--kx-acc)}
+.kx code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:.92em}
+.kx-models>p{font-size:15px;max-width:52em;margin:0 0 14px}
+.kx-ladder{position:relative;padding-top:96px}
+.kx-arc{position:absolute;top:22px;left:12%;right:11%;height:70px;border:2.5px solid var(--kx-ink);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
+.kx-arc::after{content:"";position:absolute;right:-9px;bottom:-12px;border:8px solid transparent;border-top:12px solid var(--kx-ink);border-bottom:0}
+.kx-x{position:absolute;top:0;left:50%;transform:translateX(-50%);font:900 1.9rem/1 var(--kx-head);background:var(--kx-bg);padding:0 10px}
+.kx-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end}
+.kx-step{display:flex;flex-direction:column;padding:18px;border-radius:12px;border:1.5px solid var(--kx-ink);background:var(--kx-surf)}
+.kx-step:nth-child(1){min-height:215px;background:var(--kx-bg)}
+.kx-step:nth-child(2){min-height:250px}
+.kx-step:nth-child(3){min-height:285px;background:var(--kx-acc);border-color:var(--kx-acc);color:#fff}
+.kx-step:nth-child(4){min-height:320px;background:var(--kx-ink);color:var(--kx-surf)}
+.kx-step h4{font-family:var(--kx-head);font-size:1.1rem;font-weight:800;margin:0 0 6px}
+.kx-step p{font-size:13.5px;margin:0;color:inherit}
+.kx-price{margin-top:auto;padding-top:14px;font:800 1.6rem/1 var(--kx-head);font-variant-numeric:tabular-nums}
+.kx-step small{display:block;margin-top:5px;font-size:12px;opacity:.85}
+.kx-step em{display:block;margin-top:7px;font-size:12px;opacity:.85}
+.kx-foot{margin:12px 0 0;font-size:12.5px;color:var(--kx-muted)}
+.kx-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.kx-trio>div{background:var(--kx-surf);border:1px solid var(--kx-line);border-radius:12px;padding:18px 20px}
+.kx-trio p{font-size:14px;margin:0}
+.kx a:focus-visible,.kx button:focus-visible{outline:2px solid var(--kx-acc);outline-offset:2px}
+@media (max-width:760px){
+  .kx-what,.kx-trio{grid-template-columns:1fr}
+  .kx-steps{grid-template-columns:1fr 1fr}
+  .kx-step{min-height:0!important}
+  .kx-ladder{padding-top:0}
+  .kx-arc,.kx-x{display:none}
+}
+.kx{--kx-ink:var(--tinta);--kx-acc:#1F6FB2;--kx-line:var(--linea);--kx-muted:var(--gris);--kx-bg:var(--papel);--kx-head:var(--display)}
 </style></head><body>
 <header class="top"><div class="top-in"><a class="brand" href="#">Pym<em>IA</em></a><nav><a href="#programa" data-i18n="navProg">Programa</a><a href="#clave" data-i18n="navClave">La clave</a><a href="#apps" data-i18n="navApps">Apps</a><a href="#normas" data-i18n="navNormas">Normas de uso</a></nav>
 <select id="lang" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select></div></header>
@@ -39,6 +88,7 @@ footer{border-top:1px solid var(--linea);margin-top:50px;padding-top:18px;color:
 <p class="ses-apps"><b data-i18n="apps">Apps</b>: <a href="https://fborrasumh.github.io/procesia/" target="_blank" rel="noopener" data-app>ProcesIA</a></p><p class="ses-o"><b data-i18n="teLlevas">Te llevas</b>: <span data-i18n="so4">Tu app en un solo fichero, lista para pasarla a tu equipo, y su ficha para cambiarla cuando lo necesites.</span></p></div></article></section>
 <section id="clave"><h2 data-i18n="claveH">Antes de empezar: la clave de la empresa</h2><p class="lead" data-i18n="claveLead">Las apps funcionan en el navegador con una clave de API que la pyme facilita a sus trabajadores. No hay servidor intermedio: lo que envías va directamente al proveedor de IA que elige la empresa.</p>
 <div class="card"><ul><li data-i18n="c1"><b>Elige proveedor.</b> Todas las apps del curso funcionan con OpenAI, Google Gemini o Anthropic Claude: usa la clave del proveedor que elija tu empresa.</li><li data-i18n="c2"><b>Una por persona o por departamento.</b> Así la empresa ve quién gasta cuánto y puede anular una clave sin dejar a todos sin servicio.</li><li data-i18n="c3"><b>Con límite de gasto.</b> Fijado en el panel del proveedor; durante el curso basta con un límite bajo.</li><li data-i18n="c4"><b>Solo en tu navegador.</b> Cada app guarda la clave en el navegador donde la pegas. No la escribas en documentos, correos ni chats, y no la uses en ordenadores compartidos.</li><li data-i18n="c5"><b>Se anula al terminar</b> si la empresa la creó solo para el curso.</li></ul></div></section>
+<section id="clave-ia"><div class="kx" id="kx"></div></section>
 <section id="apps"><h2 data-i18n="appsH">Las apps del curso</h2><p class="lead" data-i18n="appsLead">Cada app funciona en el navegador, sin instalar nada. La IA propone y el código comprueba lo que se puede comprobar.</p><div class="apps">
 <article class="app" style="--c:#1F6FB2"><div class="app-h"><h3>ActaAI</h3><span class="tag"><span data-i18n="sesion">Sesión</span> 2</span></div>
 <p class="lbl" data-i18n="que">Qué hace</p><p data-i18n="q_actaai">De las notas o el audio de una reunión saca el acta, los acuerdos y las tareas con responsable y plazo.</p><p class="lbl" data-i18n="chk">Qué se comprueba</p><p data-i18n="k_actaai">Cada acuerdo se apoya en una cita de tus notas que el código busca.</p><a class="btn" href="https://fborrasumh.github.io/acta_ai/" target="_blank" rel="noopener" data-app><span data-i18n="abrir">Abrir la app</span> ↗</a></article><article class="app" style="--c:#1F6FB2"><div class="app-h"><h3>LibretIA</h3><span class="tag"><span data-i18n="sesion">Sesión</span> 2</span></div>
@@ -54,13 +104,367 @@ footer{border-top:1px solid var(--linea);margin-top:50px;padding-top:18px;color:
 </main>
 <script>
 const R = {"en": {"title": "PymIA · Business training with AI", "eyebrow": "Course for SMEs · 10 hours", "sub": "Business training with AI", "lede": "Four sessions to put AI to work in your company: automate everyday processes, reach new markets, fund R&D&I projects and, at the end, build your own app for the process that takes up most of your time. No programming.", "m1": "4 sessions of 2.5 h", "m2": "8 AI apps", "m3": "Your own app at the end", "m4": "No programming", "navProg": "Programme", "navClave": "The key", "navApps": "Apps", "navNormas": "Rules of use", "progH": "Programme", "progLead": "Like a season: a pre-season to get ready, two match sessions with ready-made apps and a final one in which each company builds its own.", "sesion": "Session", "teLlevas": "You take away", "apps": "Apps", "presentacion": "Session slides", "proximamente": "coming soon", "claveH": "Before you start: the company key", "claveLead": "The apps run in the browser with an API key that the SME gives its staff. There is no intermediate server: what you send goes straight to the AI provider chosen by the company.", "c1": "<b>Choose your provider.</b> All the course apps work with OpenAI, Google Gemini or Anthropic Claude: use the key of the provider your company chooses.", "c2": "<b>One per person or per department.</b> That way the company sees who spends how much and can revoke one key without leaving everyone without service.", "c3": "<b>With a spending limit.</b> Set in the provider’s dashboard; a low limit is enough during the course.", "c4": "<b>Only in your browser.</b> Each app stores the key in the browser where you paste it. Do not write it in documents, emails or chats, and do not use it on shared computers.", "c5": "<b>Revoke it at the end</b> if the company created it only for the course.", "appsH": "The course apps", "appsLead": "Each app runs in the browser, with nothing to install. The AI proposes and the code checks whatever can be checked.", "que": "What it does", "chk": "What is checked", "abrir": "Open the app", "opc": "optional", "normasH": "Rules of use", "n1": "Do not paste personal or confidential data that should not leave the company: use made-up data or data with the same shape as the real data.", "n2": "Before the first send, each app shows you what will go to the AI provider. Look at it.", "n3": "Nothing is sent or decided on its own: the apps propose drafts; a person reviews, signs and sends them.", "n4": "An R&D&I proposal improved with AI is still the company’s responsibility: check every figure and every claim before submitting it, and always consult the official call.", "n5": "The apps you build with ProcesIA work without AI, but check their results the first few times you use them.", "dir": "Academic direction", "q_actaai": "From the notes or audio of a meeting it produces the minutes, the agreements and the tasks with owner and deadline.", "k_actaai": "Each agreement rests on a quote from your notes that the code looks for.", "q_matria": "Sorts the inbox by urgency, assesses supplier offers, drafts replies and keeps track of every file. It opens directly in the “Company or SME” profile.", "k_matria": "One AI drafts, another critiques and a third decides; the code looks for each quote in what you pasted.", "q_libretia": "The house manual: a notebook with 3 to 5 documents your team often consults (terms of sale, catalogue and price list, procedures, onboarding plan). You ask it the questions customers and staff ask most, and turn it into an FAQ for customer service or an onboarding guide, in Word.", "k_libretia": "Each answer cites the document and the passage it comes from, and the code checks that quotes and figures are in your documents. Limits: it searches by keywords, not meaning, and does not read scanned PDFs.", "q_internacionalia": "Diagnoses whether the company is ready to go abroad and how: fast or country by country, with fifteen editable dimensions.", "k_internacionalia": "The reasoning rests on the dimensions you describe; you decide.", "q_grantwriter": "First draft of the proposal for a company R&D&I project: state of the art, work plan, capacity, market and exploitation, impact and budget. It opens in company mode.", "k_grantwriter": "Flags the data still to complete and the figures you did not give; references come from OpenAlex.", "q_autoresearch2": "Improves the proposal round by round using the call’s evaluation criteria as the rubric (the “Company R&D&I proposal” template or your own rubric from the call).", "k_autoresearch2": "Every change passes three gates and is logged; whatever does not improve is reverted.", "q_procesia": "Turns an office process you repeat into your own single-file app that works without AI and without internet.", "k_procesia": "The code tests the app with test cases in an isolated space before you download it.", "q_culturia": "Optional: compares up to six countries by business culture and prepares recommendations for each market.", "k_culturia": "Cultural distances are calculated by the code from published data.", "st1": "Pre-season", "sd1": "What a language model is, how to ask it for things, which company data can and cannot be used, and how to use the key the company provides wisely.", "so1": "Key set up with a spending limit and the list of processes in your job you would like to get off your plate.", "st2": "Team play", "sd2": "Basic processes of any company with AI: meetings, the house manual and the inbox. About forty minutes per app, with your own material.", "so2": "Minutes with assigned tasks, your company’s frequently asked questions answered with quotes from your documents, and your inbox sorted with draft replies.", "st3": "Playing in Europe", "sd3": "Internationalisation and funding: diagnosis for going abroad, proposal for an R&D&I project and improvement of the proposal with the real call’s criteria.", "so3": "An internationalisation diagnosis and a draft R&D&I proposal, improved and scored against your call’s criteria.", "st4": "The academy", "sd4": "Each participant turns a process from their job into their own app with ProcesIA: the specification, the test cases, the tested and downloaded app.", "so4": "Your app in a single file, ready to share with your team, and its specification to change it whenever you need.", "m5": "Fee: €50"}, "pt": {"title": "PymIA · Treino empresarial com IA", "eyebrow": "Curso para PME · 10 horas", "sub": "Treino empresarial com IA", "lede": "Quatro sessões para pôr a IA a trabalhar na sua empresa: automatizar os processos do dia a dia, chegar a novos mercados, financiar projetos de I&D&I e, no fim, construir a sua própria app para o processo que mais tempo lhe tira. Sem programar.", "m1": "4 sessões de 2,5 h", "m2": "8 apps de IA", "m3": "A sua própria app no fim", "m4": "Sem programar", "navProg": "Programa", "navClave": "A chave", "navApps": "Apps", "navNormas": "Regras de utilização", "progH": "Programa", "progLead": "Como numa temporada: uma pré-temporada para se pôr a ponto, duas sessões de jogo com apps já feitas e uma última em que cada empresa fabrica a sua.", "sesion": "Sessão", "teLlevas": "Leva consigo", "apps": "Apps", "presentacion": "Apresentação da sessão", "proximamente": "em breve", "claveH": "Antes de começar: a chave da empresa", "claveLead": "As apps funcionam no navegador com uma chave de API que a PME fornece aos seus trabalhadores. Não há servidor intermédio: o que envia vai diretamente para o fornecedor de IA escolhido pela empresa.", "c1": "<b>Escolha o fornecedor.</b> Todas as apps do curso funcionam com OpenAI, Google Gemini ou Anthropic Claude: use a chave do fornecedor escolhido pela sua empresa.", "c2": "<b>Uma por pessoa ou por departamento.</b> Assim a empresa vê quem gasta quanto e pode anular uma chave sem deixar todos sem serviço.", "c3": "<b>Com limite de gastos.</b> Definido no painel do fornecedor; durante o curso basta um limite baixo.", "c4": "<b>Só no seu navegador.</b> Cada app guarda a chave no navegador onde a cola. Não a escreva em documentos, e-mails ou chats, nem a use em computadores partilhados.", "c5": "<b>Anula-se no fim</b> se a empresa a criou só para o curso.", "appsH": "As apps do curso", "appsLead": "Cada app funciona no navegador, sem instalar nada. A IA propõe e o código verifica o que se pode verificar.", "que": "O que faz", "chk": "O que se verifica", "abrir": "Abrir a app", "opc": "opcional", "normasH": "Regras de utilização", "n1": "Não cole dados pessoais ou confidenciais que não devam sair da empresa: use dados inventados ou com a mesma forma dos reais.", "n2": "Antes do primeiro envio, cada app mostra-lhe o que vai sair para o fornecedor de IA. Veja-o.", "n3": "Nada se envia nem se decide sozinho: as apps propõem rascunhos; uma pessoa revê-os, assina-os e envia-os.", "n4": "Uma memória de I&D&I melhorada com IA continua a ser responsabilidade da empresa: reveja cada número e cada afirmação antes de a apresentar, e consulte sempre o regulamento oficial.", "n5": "As apps que criar com o ProcesIA funcionam sem IA, mas reveja os resultados nas primeiras vezes que as usar.", "dir": "Direção académica", "q_actaai": "Das notas ou do áudio de uma reunião tira a ata, os acordos e as tarefas com responsável e prazo.", "k_actaai": "Cada acordo apoia-se numa citação das suas notas que o código procura.", "q_matria": "Ordena a caixa de entrada por urgência, avalia ofertas de fornecedores, prepara respostas e acompanha cada processo. Abre diretamente no perfil «Empresa ou PME».", "k_matria": "Uma IA redige, outra critica e uma terceira decide; o código procura cada citação no que colou.", "q_libretia": "O manual da casa: um caderno com 3 a 5 documentos que a sua equipa consulta com frequência (condições de venda, catálogo e tabela de preços, procedimentos, plano de acolhimento). Faz-lhe as perguntas que clientes e pessoal mais repetem e transforma-o em perguntas frequentes para o apoio ao cliente ou num guia de acolhimento, em Word.", "k_libretia": "Cada resposta cita o documento e o excerto de onde sai, e o código verifica que as citações e os números estão nos seus documentos. Limites: pesquisa por palavras, não por sentido, e não lê PDF digitalizados.", "q_internacionalia": "Diagnostica se a empresa está preparada para se internacionalizar e de que forma: depressa ou país a país, com quinze dimensões editáveis.", "k_internacionalia": "O raciocínio apoia-se nas dimensões que descreve; quem decide é você.", "q_grantwriter": "Primeiro rascunho da memória de um projeto de I&D&I de empresa: estado da técnica, plano de trabalho, capacidade, mercado e exploração, impacto e orçamento. Abre no modo empresa.", "k_grantwriter": "Marca os dados por completar e os números que não deu; as referências saem do OpenAlex.", "q_autoresearch2": "Melhora a memória ronda a ronda com os critérios de avaliação do concurso como rubrica (modelo «Proposta I&D&I de empresa» ou a sua rubrica a partir do regulamento).", "k_autoresearch2": "Cada alteração passa três portas e fica registada; o que não melhora é revertido.", "q_procesia": "Transforma um processo de escritório que repete numa app própria de um só ficheiro que funciona sem IA e sem internet.", "k_procesia": "O código testa a app com casos de teste num espaço isolado antes de a descarregar.", "q_culturia": "Opcional: compara até seis países pela cultura de negócio e prepara recomendações para cada mercado.", "k_culturia": "As distâncias culturais são calculadas pelo código com dados publicados.", "st1": "Pré-temporada", "sd1": "O que é um modelo de linguagem, como lhe pedir as coisas, que dados da empresa se podem usar e quais não, e como usar com cabeça a chave que a empresa fornece.", "so1": "Chave configurada com limite de gastos e a lista de processos do seu posto de que gostaria de se livrar.", "st2": "O jogo de equipa", "sd2": "Processos básicos de qualquer empresa com IA: reuniões, o manual da casa e a caixa de entrada. Cerca de quarenta minutos por app, com o seu próprio material.", "so2": "Uma ata com tarefas atribuídas, as perguntas frequentes da sua empresa respondidas com citações dos seus documentos e a sua caixa de entrada ordenada com rascunhos de resposta.", "st3": "Jogar na Europa", "sd3": "Internacionalização e financiamento: diagnóstico para sair para fora, memória de um projeto de I&D&I e melhoria da memória com os critérios do concurso real.", "so3": "Um diagnóstico de internacionalização e o rascunho de uma memória de I&D&I, melhorado e pontuado com os critérios do seu concurso.", "st4": "A formação", "sd4": "Cada participante transforma um processo do seu posto numa app própria com o ProcesIA: a ficha, os casos de teste, a app testada e descarregada.", "so4": "A sua app num só ficheiro, pronta para passar à sua equipa, e a sua ficha para a alterar quando precisar.", "m5": "Inscrição: 50 €"}};
+/* CLAVE DE IA: «explicada desde cero» y «¿Qué modelo elegir?» (adaptado de https://fborrasumh.github.io/oraculo/#clave) */
+const KX_MODELS = {"openai": [["GPT-6 Luna", 0.1, 0.5], ["GPT-6.1 Terra", 1, 5], ["GPT-6.2 Sol", 2, 10], ["GPT-6.2 Astra", 8, 40]], "gemini": [["Gemini 3.8 Flash", 0.75, 3.75], ["Gemini 4 Hydrogen", 1.5, 7.5], ["Gemini 4 Neon", 3, 15], ["Gemini 4 Carbon", 4, 20]], "anthropic": [["Claude Haiku 5.5", 0.1, 0.5], ["Claude Sonnet 5.5", 2, 10], ["Claude Opus 5.5", 4, 20], ["Claude Fable 5.2", 8, 40]]};
+const KX_GO = { openai:"https://platform.openai.com/api-keys", gemini:"https://aistudio.google.com/apikey", anthropic:"https://console.anthropic.com/settings/keys" };
+const KX_T = {
+ "es": {
+  "h": "La clave de IA, explicada desde cero",
+  "lead": "Las apps del curso funcionan con tu propia clave. Se consigue en diez minutos y, con un límite de gasto, nunca pagarás más de lo que decidas. La clave se guarda solo en tu navegador y nunca pasa por un servidor del curso.",
+  "whatH": "¿Qué es una clave de API?",
+  "what": [
+   "Es una contraseña larga que te da una empresa de inteligencia artificial (OpenAI, Google o Anthropic) para que una aplicación pueda pedirle trabajo a su modelo en tu nombre. Piensa en ella como una tarjeta de prepago: la app la usa para encargar cada tarea y el proveedor te cobra solo lo que gastes, normalmente céntimos.",
+   "No es lo mismo que una suscripción a ChatGPT o a Claude. Esas cuotas mensuales sirven para chatear en su web y no incluyen el uso por API: la clave se crea y se paga aparte, en la plataforma para desarrolladores de cada empresa."
+  ],
+  "needH": "Qué necesitas",
+  "need": [
+   "Una cuenta en la plataforma para desarrolladores de un proveedor",
+   "Un crédito de prepago pequeño (unos 5 €) o la capa gratuita de Gemini",
+   "Un límite de gasto mensual, fijado antes de crear la clave",
+   "Diez minutos"
+  ],
+  "tabsAria": "Proveedor de IA",
+  "rec": "recomendado",
+  "steps": {
+   "openai": [
+    "Entra en [[https://platform.openai.com|platform.openai.com]] y crea una cuenta. Es la plataforma para desarrolladores, distinta de ChatGPT, aunque puedes usar el mismo correo.",
+    "En <b>Billing</b>, añade un método de pago y compra un crédito pequeño, por ejemplo 5 €. Es saldo de prepago: cuando se acaba, deja de funcionar sin cobrarte más.",
+    "En <b>Limits</b>, fija un límite de gasto mensual bajo. Así controlas lo que puedes gastar como mucho.",
+    "En <b>API keys</b>, pulsa <b>Create new secret key</b>. Empieza por <code>sk-</code>. Cópiala en ese momento: no se vuelve a mostrar.",
+    "Pégala en la app que vayas a usar y elige OpenAI y un modelo económico. Queda guardada en tu navegador."
+   ],
+   "gemini": [
+    "Entra en [[https://aistudio.google.com/apikey|aistudio.google.com]] con tu cuenta de Google.",
+    "Acepta las condiciones y pulsa <b>Create API key</b>. Google ofrece una capa gratuita con límites de uso, suficiente para probar.",
+    "Copia la clave (empieza por <code>AIza</code>).",
+    "Si la usas mucho, la capa gratuita se queda corta: activa la facturación en Google Cloud y fija un presupuesto con alerta.",
+    "Pégala en la app y elige Google Gemini y un modelo."
+   ],
+   "anthropic": [
+    "Entra en [[https://console.anthropic.com|console.anthropic.com]] y crea una cuenta. Es distinta de la suscripción a Claude.",
+    "En <b>Billing</b>, compra un crédito pequeño de prepago.",
+    "En <b>Limits</b>, fija un límite de gasto mensual.",
+    "En <b>API keys</b>, pulsa <b>Create key</b> y cópiala (empieza por <code>sk-ant-</code>).",
+    "Pégala en la app y elige Anthropic Claude y un modelo."
+   ]
+  },
+  "go": {
+   "openai": "Abrir la página de claves de OpenAI",
+   "gemini": "Abrir Google AI Studio",
+   "anthropic": "Abrir la consola de Anthropic"
+  },
+  "newWin": "abre en nueva ventana",
+  "modelsH": "¿Qué modelo elegir?",
+  "modelsP": "Con la misma clave puedes usar varios modelos, de menor a mayor capacidad. Se paga por <b>tokens</b> (un token es más o menos tres cuartos de palabra): los de <b>entrada</b> son lo que la app envía al modelo y los de <b>salida</b>, lo que el modelo escribe. Entre el más barato y el más caro de un mismo proveedor el precio puede multiplicarse por cien, así que empieza por el económico y sube solo si el resultado no te convence.",
+  "viewAria": "Ver modelos de",
+  "unit": "USD por millón de tokens, entrada / salida",
+  "desc": {
+   "openai": [
+    "Tareas acotadas y de gran volumen",
+    "Uso del ordenador, razonamiento visual y trabajo de oficina",
+    "Equilibrio entre capacidad y coste para programación y trabajo profesional",
+    "El razonamiento y la programación más exigentes"
+   ],
+   "anthropic": [
+    "Rápido y económico, para tareas acotadas y de mucho volumen",
+    "Equilibrio entre capacidad y coste para el trabajo diario",
+    "Razonamiento complejo, programación y tareas largas",
+    "El más capaz disponible al público, para lo más exigente"
+   ],
+   "gemini": [
+    "Rápido y económico, para tareas de mucho volumen",
+    "Equilibrio entre capacidad y coste para el trabajo diario",
+    "Razonamiento complejo y documentos largos",
+    "El modelo más capaz de Google"
+   ]
+  },
+  "notes": {
+   "openai": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "anthropic": [
+    "Con más de 100.000 tokens de entrada por petición sube a 0,50 / 2,50.",
+    "",
+    "",
+    ""
+   ],
+   "gemini": [
+    "Precio de lanzamiento hasta el 31 de diciembre; después, 1,50 / 7,50.",
+    "",
+    "",
+    "Desde el 1 de diciembre; hasta entonces, 2 / 10."
+   ]
+  },
+  "foot": {
+   "openai": "Tarifas estándar de la API de OpenAI, consultadas el 25 de noviembre de 2026.",
+   "gemini": "Tarifas estándar de la API de Gemini, consultadas el 25 de noviembre de 2026.",
+   "anthropic": "Tarifas estándar publicadas por Anthropic, consultadas el 25 de noviembre de 2026."
+  },
+  "costH": "¿Cuánto cuesta?",
+  "costP": "Se paga por uso. Con un modelo económico, la mayoría de tareas cuestan céntimos y, con el límite de gasto, nunca pagarás más de lo que hayas decidido.",
+  "safeH": "¿Es seguro?",
+  "safeP": "La clave se guarda solo en tu navegador, nunca en un servidor del curso. Si usas un ordenador compartido, bórrala de la app al terminar.",
+  "leakH": "Si se te escapa",
+  "leakP": "No la pegues en chats, trabajos ni capturas. Si crees que alguien la ha visto, revócala en la web del proveedor y crea otra: la antigua deja de funcionar al momento."
+ },
+ "en": {
+  "h": "Your AI key, explained from scratch",
+  "lead": "The course apps run on your own key. It takes ten minutes to get one and, with a spending limit, you will never pay more than you decide. The key is stored only in your browser and never passes through a course server.",
+  "whatH": "What is an API key?",
+  "what": [
+   "It is a long password that an artificial intelligence company (OpenAI, Google or Anthropic) gives you so that an application can ask its model to do work on your behalf. Think of it as a prepaid card: the app uses it to commission each task and the provider charges you only for what you use, usually a few cents.",
+   "It is not the same as a ChatGPT or Claude subscription. Those monthly fees are for chatting on their website and do not include API usage: the key is created and paid for separately, on each company's developer platform."
+  ],
+  "needH": "What you need",
+  "need": [
+   "An account on a provider's developer platform",
+   "A small prepaid credit (about €5) or Gemini's free tier",
+   "A monthly spending limit, set before you create the key",
+   "Ten minutes"
+  ],
+  "tabsAria": "AI provider",
+  "rec": "recommended",
+  "steps": {
+   "openai": [
+    "Go to [[https://platform.openai.com|platform.openai.com]] and create an account. It is the developer platform, separate from ChatGPT, although you can use the same email.",
+    "Under <b>Billing</b>, add a payment method and buy a small credit, for example €5. It is prepaid balance: when it runs out, the key stops working without charging you more.",
+    "Under <b>Limits</b>, set a low monthly spending limit. That way you control the most you can spend.",
+    "Under <b>API keys</b>, click <b>Create new secret key</b>. It starts with <code>sk-</code>. Copy it right away: it is not shown again.",
+    "Paste it into the app you are going to use and choose OpenAI and an inexpensive model. It stays stored in your browser."
+   ],
+   "gemini": [
+    "Go to [[https://aistudio.google.com/apikey|aistudio.google.com]] with your Google account.",
+    "Accept the terms and click <b>Create API key</b>. Google offers a free tier with usage limits, enough to try things out.",
+    "Copy the key (it starts with <code>AIza</code>).",
+    "If you use it a lot, the free tier falls short: enable billing in Google Cloud and set a budget with an alert.",
+    "Paste it into the app and choose Google Gemini and a model."
+   ],
+   "anthropic": [
+    "Go to [[https://console.anthropic.com|console.anthropic.com]] and create an account. It is separate from the Claude subscription.",
+    "Under <b>Billing</b>, buy a small prepaid credit.",
+    "Under <b>Limits</b>, set a monthly spending limit.",
+    "Under <b>API keys</b>, click <b>Create key</b> and copy it (it starts with <code>sk-ant-</code>).",
+    "Paste it into the app and choose Anthropic Claude and a model."
+   ]
+  },
+  "go": {
+   "openai": "Open the OpenAI keys page",
+   "gemini": "Open Google AI Studio",
+   "anthropic": "Open the Anthropic console"
+  },
+  "newWin": "opens in a new window",
+  "modelsH": "Which model should you choose?",
+  "modelsP": "With the same key you can use several models, from least to most capable. You pay per <b>token</b> (a token is roughly three quarters of a word): <b>input</b> tokens are what the app sends to the model and <b>output</b> tokens are what the model writes. Between the cheapest and the most expensive model from the same provider the price can rise a hundredfold, so start with the inexpensive one and move up only if the results do not convince you.",
+  "viewAria": "Show models from",
+  "unit": "USD per million tokens, input / output",
+  "desc": {
+   "openai": [
+    "Narrow, high-volume tasks",
+    "Computer use, visual reasoning and office work",
+    "Balance of capability and cost for coding and professional work",
+    "The most demanding reasoning and coding"
+   ],
+   "anthropic": [
+    "Fast and inexpensive, for narrow, high-volume tasks",
+    "Balance of capability and cost for everyday work",
+    "Complex reasoning, coding and long tasks",
+    "The most capable publicly available model, for the most demanding work"
+   ],
+   "gemini": [
+    "Fast and inexpensive, for high-volume tasks",
+    "Balance of capability and cost for everyday work",
+    "Complex reasoning and long documents",
+    "Google's most capable model"
+   ]
+  },
+  "notes": {
+   "openai": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "anthropic": [
+    "Above 100,000 input tokens per request it rises to 0.50 / 2.50.",
+    "",
+    "",
+    ""
+   ],
+   "gemini": [
+    "Launch price until 31 December; then 1.50 / 7.50.",
+    "",
+    "",
+    "From 1 December; until then, 2 / 10."
+   ]
+  },
+  "foot": {
+   "openai": "Standard OpenAI API prices, checked on 25 November 2026.",
+   "gemini": "Standard Gemini API prices, checked on 25 November 2026.",
+   "anthropic": "Standard prices published by Anthropic, checked on 25 November 2026."
+  },
+  "costH": "How much does it cost?",
+  "costP": "You pay for what you use. With an inexpensive model most tasks cost a few cents, and with the spending limit you will never pay more than you have decided.",
+  "safeH": "Is it safe?",
+  "safeP": "The key is stored only in your browser, never on a course server. If you use a shared computer, delete it from the app when you finish.",
+  "leakH": "If it leaks",
+  "leakP": "Do not paste it into chats, assignments or screenshots. If you think someone has seen it, revoke it on the provider's website and create a new one: the old one stops working immediately."
+ },
+ "pt": {
+  "h": "A chave de IA, explicada do zero",
+  "lead": "As apps do curso funcionam com a tua própria chave. Obtém-se em dez minutos e, com um limite de gastos, nunca pagarás mais do que decidires. A chave fica guardada apenas no teu navegador e nunca passa por um servidor do curso.",
+  "whatH": "O que é uma chave de API?",
+  "what": [
+   "É uma palavra-passe longa que uma empresa de inteligência artificial (OpenAI, Google ou Anthropic) te dá para que uma aplicação possa pedir trabalho ao modelo dela em teu nome. Pensa nela como um cartão pré-pago: a app usa-a para encomendar cada tarefa e o fornecedor cobra-te apenas o que gastares, normalmente cêntimos.",
+   "Não é o mesmo que uma subscrição do ChatGPT ou do Claude. Essas mensalidades servem para conversar no site deles e não incluem o uso por API: a chave cria-se e paga-se à parte, na plataforma de programadores de cada empresa."
+  ],
+  "needH": "O que precisas",
+  "need": [
+   "Uma conta na plataforma de programadores de um fornecedor",
+   "Um pequeno crédito pré-pago (cerca de 5 €) ou o nível gratuito do Gemini",
+   "Um limite de gastos mensal, definido antes de criar a chave",
+   "Dez minutos"
+  ],
+  "tabsAria": "Fornecedor de IA",
+  "rec": "recomendado",
+  "steps": {
+   "openai": [
+    "Entra em [[https://platform.openai.com|platform.openai.com]] e cria uma conta. É a plataforma de programadores, diferente do ChatGPT, embora possas usar o mesmo e-mail.",
+    "Em <b>Billing</b>, adiciona um método de pagamento e compra um pequeno crédito, por exemplo 5 €. É saldo pré-pago: quando acaba, deixa de funcionar sem te cobrar mais.",
+    "Em <b>Limits</b>, define um limite de gastos mensal baixo. Assim controlas o máximo que podes gastar.",
+    "Em <b>API keys</b>, carrega em <b>Create new secret key</b>. Começa por <code>sk-</code>. Copia-a nesse momento: não volta a ser mostrada.",
+    "Cola-a na app que vais usar e escolhe a OpenAI e um modelo económico. Fica guardada no teu navegador."
+   ],
+   "gemini": [
+    "Entra em [[https://aistudio.google.com/apikey|aistudio.google.com]] com a tua conta Google.",
+    "Aceita as condições e carrega em <b>Create API key</b>. A Google oferece um nível gratuito com limites de uso, suficiente para experimentar.",
+    "Copia a chave (começa por <code>AIza</code>).",
+    "Se a usares muito, o nível gratuito não chega: ativa a faturação no Google Cloud e define um orçamento com alerta.",
+    "Cola-a na app e escolhe o Google Gemini e um modelo."
+   ],
+   "anthropic": [
+    "Entra em [[https://console.anthropic.com|console.anthropic.com]] e cria uma conta. É diferente da subscrição do Claude.",
+    "Em <b>Billing</b>, compra um pequeno crédito pré-pago.",
+    "Em <b>Limits</b>, define um limite de gastos mensal.",
+    "Em <b>API keys</b>, carrega em <b>Create key</b> e copia-a (começa por <code>sk-ant-</code>).",
+    "Cola-a na app e escolhe o Anthropic Claude e um modelo."
+   ]
+  },
+  "go": {
+   "openai": "Abrir a página de chaves da OpenAI",
+   "gemini": "Abrir o Google AI Studio",
+   "anthropic": "Abrir a consola da Anthropic"
+  },
+  "newWin": "abre numa nova janela",
+  "modelsH": "Que modelo escolher?",
+  "modelsP": "Com a mesma chave podes usar vários modelos, do menos ao mais capaz. Paga-se por <b>tokens</b> (um token é mais ou menos três quartos de palavra): os de <b>entrada</b> são o que a app envia ao modelo e os de <b>saída</b>, o que o modelo escreve. Entre o mais barato e o mais caro do mesmo fornecedor o preço pode multiplicar-se por cem, por isso começa pelo económico e sobe apenas se o resultado não te convencer.",
+  "viewAria": "Ver modelos de",
+  "unit": "USD por milhão de tokens, entrada / saída",
+  "desc": {
+   "openai": [
+    "Tarefas delimitadas e de grande volume",
+    "Uso do computador, raciocínio visual e trabalho de escritório",
+    "Equilíbrio entre capacidade e custo para programação e trabalho profissional",
+    "O raciocínio e a programação mais exigentes"
+   ],
+   "anthropic": [
+    "Rápido e económico, para tarefas delimitadas e de grande volume",
+    "Equilíbrio entre capacidade e custo para o trabalho diário",
+    "Raciocínio complexo, programação e tarefas longas",
+    "O mais capaz disponível ao público, para o mais exigente"
+   ],
+   "gemini": [
+    "Rápido e económico, para tarefas de grande volume",
+    "Equilíbrio entre capacidade e custo para o trabalho diário",
+    "Raciocínio complexo e documentos longos",
+    "O modelo mais capaz da Google"
+   ]
+  },
+  "notes": {
+   "openai": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "anthropic": [
+    "Acima de 100 000 tokens de entrada por pedido sobe para 0,50 / 2,50.",
+    "",
+    "",
+    ""
+   ],
+   "gemini": [
+    "Preço de lançamento até 31 de dezembro; depois, 1,50 / 7,50.",
+    "",
+    "",
+    "Desde 1 de dezembro; até lá, 2 / 10."
+   ]
+  },
+  "foot": {
+   "openai": "Preços padrão da API da OpenAI, consultados a 25 de novembro de 2026.",
+   "gemini": "Preços padrão da API Gemini, consultados a 25 de novembro de 2026.",
+   "anthropic": "Preços padrão publicados pela Anthropic, consultados a 25 de novembro de 2026."
+  },
+  "costH": "Quanto custa?",
+  "costP": "Paga-se pelo uso. Com um modelo económico, a maioria das tarefas custa cêntimos e, com o limite de gastos, nunca pagarás mais do que decidiste.",
+  "safeH": "É seguro?",
+  "safeP": "A chave fica guardada apenas no teu navegador, nunca num servidor do curso. Se usares um computador partilhado, apaga-a da app ao terminar.",
+  "leakH": "Se se te escapar",
+  "leakP": "Não a coles em chats, trabalhos ou capturas de ecrã. Se achares que alguém a viu, revoga-a no site do fornecedor e cria outra: a antiga deixa de funcionar de imediato."
+ }
+};
+let kxProv = "openai";
+function kxRender(lg, refocus){
+  const K = KX_T[lg] || KX_T.es, P = ["openai","gemini","anthropic"];
+  const N = { openai:"OpenAI", gemini:"Google Gemini", anthropic:"Anthropic Claude" };
+  const num = v => Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", lg === "en" ? "." : ",");
+  const sr = `<span class="kx-sr"> (${K.newWin})</span>`;
+  const lnk = s => s.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (m, u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}${sr}</a>`);
+  const root = document.getElementById("kx"), M = KX_MODELS[kxProv];
+  root.innerHTML = (root.dataset.head === "no" ? "" : `<h2>${K.h}</h2><p class="lead">${K.lead}</p>`) + `
+  <div class="kx-what">
+    <div><h3>${K.whatH}</h3>${K.what.map(p => `<p>${p}</p>`).join("")}</div>
+    <div class="kx-need"><h3>${K.needH}</h3><ul>${K.need.map(i => `<li>${i}</li>`).join("")}</ul></div>
+  </div>
+  <div class="kx-tabs" role="tablist" aria-label="${K.tabsAria}">${P.map(p => `<button type="button" role="tab" id="kx-t-${p}" aria-controls="kx-g" aria-selected="${p === kxProv}" tabindex="${p === kxProv ? 0 : -1}" data-p="${p}">${N[p]}${p === "openai" ? ` <small>${K.rec}</small>` : ""}</button>`).join("")}</div>
+  <div class="kx-guide" role="tabpanel" id="kx-g" aria-labelledby="kx-t-${kxProv}">
+    <ol>${K.steps[kxProv].map(s => `<li><div>${lnk(s)}</div></li>`).join("")}</ol>
+    <a class="kx-go" href="${KX_GO[kxProv]}" target="_blank" rel="noopener">${K.go[kxProv]}${sr}</a>
+  </div>
+  <div class="kx-models"><h3>${K.modelsH}</h3><p>${K.modelsP}</p>
+    <div class="kx-tabs" role="group" aria-label="${K.viewAria}">${P.map(p => `<button type="button" class="kx-sel" data-p="${p}" aria-pressed="${p === kxProv}">${N[p]}</button>`).join("")}</div>
+    <div class="kx-ladder"><span class="kx-arc" aria-hidden="true"></span><span class="kx-x" aria-hidden="true">×${Math.round(M[3][2] / M[0][2])}</span>
+      <div class="kx-steps">${M.map((m, i) => `<div class="kx-step"><h4>${m[0]}</h4><p>${K.desc[kxProv][i]}</p><span class="kx-price">${num(m[1])} / ${num(m[2])}</span><small>${K.unit}</small>${K.notes[kxProv][i] ? `<em>${K.notes[kxProv][i]}</em>` : ""}</div>`).join("")}</div>
+      <p class="kx-foot">${K.foot[kxProv]}</p>
+    </div>
+  </div>
+  <div class="kx-trio">
+    <div><h3>${K.costH}</h3><p>${K.costP}</p></div>
+    <div><h3>${K.safeH}</h3><p>${K.safeP}</p></div>
+    <div><h3>${K.leakH}</h3><p>${K.leakP}</p></div>
+  </div>`;
+  const pick = (p, sel) => { kxProv = p; kxRender(lg, sel); };
+  root.querySelectorAll("[role=tab]").forEach((t, i) => {
+    t.addEventListener("click", () => pick(t.dataset.p, "#kx-t-" + t.dataset.p));
+    t.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const p = P[(i + (e.key === "ArrowRight" ? 1 : P.length - 1)) % P.length];
+      pick(p, "#kx-t-" + p);
+    });
+  });
+  root.querySelectorAll(".kx-sel").forEach(b => b.addEventListener("click", () => pick(b.dataset.p, `.kx-sel[data-p="${b.dataset.p}"]`)));
+  if (refocus) root.querySelector(refocus).focus();
+}
 const TIT = {"es": "PymIA · Entrenamiento empresarial con IA", "en": "PymIA · Business training with AI", "pt": "PymIA · Treino empresarial com IA"};
 function setLang(l) {
   if (!['es','en','pt'].includes(l)) l = 'es';
   document.documentElement.lang = l; document.title = TIT[l];
   document.querySelectorAll('[data-i18n]').forEach(el => { if (el._es === undefined) el._es = el.innerHTML; el.innerHTML = l === 'es' ? el._es : (R[l][el.dataset.i18n] ?? el._es); });
   document.querySelectorAll('a[data-app]').forEach(a => { if (!a._h) a._h = a.getAttribute('href'); if (/autoresearch2/.test(a._h)) return; const u = new URL(a._h); if (l !== 'es') u.searchParams.set('lang', l); a.href = u.toString(); });
-  document.getElementById('lang').value = l; try { localStorage.setItem('pymia_lang', l); } catch (e) {}
+  document.getElementById('lang').value = l; kxRender(l); try { localStorage.setItem('pymia_lang', l); } catch (e) {}
 }
 document.getElementById('lang').onchange = e => setLang(e.target.value);
 let l0 = 'es'; try { l0 = localStorage.getItem('pymia_lang') || 'es'; } catch (e) {}
