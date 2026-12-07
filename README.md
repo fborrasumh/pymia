@@ -11,6 +11,8 @@ Portal del curso PymIA: 10 horas en 4 sesiones de 2,5 h para pymes. Español, in
 | 3 · Jugar en Europa | Internacionalización y financiación de la I+D+i | InternacionalIA, GrantWriter (modo empresa), Autoresearch2 · CulturIA (opcional) |
 | 4 · La cantera | Cada participante crea su propia app | ProcesIA |
 
+**Matrícula: 50 €.**
+
 Cada pyme facilita a sus trabajadores una clave de API (mejor de OpenAI: Autoresearch2 solo funciona con ella), con límite de gasto.
 
 Dirección académica: Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · ORCID [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573) · Licencia MIT
