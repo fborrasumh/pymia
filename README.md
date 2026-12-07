@@ -4,6 +4,8 @@ Portal del curso PymIA: 10 horas en 4 sesiones de 2,5 h para pymes. Español, in
 
 **Web:** https://fborrasumh.github.io/pymia/
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24949861.svg)](https://doi.org/10.5281/zenodo.24949861)
+
 | Sesión | Contenido | Apps |
 |---|---|---|
 | 1 · Pretemporada | Fundamentos de IA, *prompts*, datos que se pueden usar y la clave de la empresa | — |
