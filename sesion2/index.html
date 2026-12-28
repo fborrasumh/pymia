@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 2 · El juego de equipo — PymIA · Entrenamiento empresarial con IA</title>
+<meta name="description" content="Sesión 2 de PymIA: actas con ActaAI, el manual de la casa con LibretIA y la bandeja de entrada con MatrIA, con tu propio material.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #fff; --border: #e4e3df; --text: #1a1916; --muted: #6f6d67;
+  --accent: #1a4fd8; --int: #1a4fd8; --ext: #c2186b; --sub: #126649; --enc: #6429a8;
+  --dark: #13213a; --warn: #b45309; --ok: #126649; --bad: #b42318;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: 'Inter', system-ui, sans-serif; background: #0d1626; color: var(--text); line-height: 1.45; overflow: hidden; }
+a { color: var(--accent); }
+h1, h2, h3, .big { font-family: 'Sora', 'Inter', system-ui, sans-serif; letter-spacing: -.02em; }
+
+/* ── escenario 16:9 ── */
+#stage { position: fixed; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center center; }
+.slide { position: absolute; inset: 0; background: var(--bg); padding: 56px 72px 64px; display: none; flex-direction: column; overflow: hidden; border-radius: 6px; }
+.slide.on { display: flex; }
+.slide h2 { font-size: 40px; font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
+.slide .lead { font-size: 21px; color: var(--muted); max-width: 980px; margin-bottom: 22px; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--c, var(--accent)); margin-bottom: 10px; }
+.slide p, .slide li { font-size: 20px; }
+.slide ul { padding-left: 1.1em; }
+.slide li { margin: 6px 0; }
+.body { flex: 1; min-height: 0; display: flex; gap: 40px; align-items: center; }
+.col { flex: 1; min-width: 0; }
+.col.narrow { flex: .8; }
+.fig { flex: 1.1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.fig img { max-width: 100%; max-height: 430px; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(0,0,0,.08); background: #fff; }
+.fig figcaption, .src { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.src { position: absolute; left: 72px; bottom: 22px; right: 220px; }
+.foot { position: absolute; right: 28px; bottom: 20px; font-size: 13px; color: var(--muted); }
+.dark { background: radial-gradient(1200px 600px at 85% 15%, #2a3f6b 0, var(--dark) 60%); color: #fff; }
+.dark .lead { color: #c9d3e6; }
+.dark .foot, .dark .src { color: #93a1bd; }
+.sep { justify-content: center; }
+.sep .num { font-family: 'Sora', 'Inter', system-ui, sans-serif; font-size: 120px; font-weight: 800; line-height: 1; color: var(--c, #6ea0ff); opacity: .9; }
+.sep h2 { font-size: 58px; margin: 6px 0 14px; }
+.sep .lead { font-size: 24px; max-width: 900px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; }
+.card h3 { font-size: 21px; margin-bottom: 6px; }
+.card p { font-size: 17px; color: #45433e; }
+.cards { display: grid; gap: 16px; width: 100%; }
+.c2 { grid-template-columns: repeat(2, 1fr); } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
+.tag { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: #eef2fd; color: var(--accent); }
+.pill { display: inline-block; font-size: 15px; font-weight: 600; padding: 4px 12px; border-radius: 99px; background: rgba(255,255,255,.12); color: #fff; margin: 4px 6px 0 0; }
+.note-box { border-left: 4px solid var(--c, var(--accent)); background: #fff; padding: 12px 16px; border-radius: 0 10px 10px 0; font-size: 18px; margin-top: 14px; }
+.warn { --c: var(--warn); }
+.ok { --c: var(--ok); }
+.n-big { font-family: 'Sora', 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1; color: var(--c, var(--accent)); }
+.step-n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c, var(--accent)); color: #fff; font-family: 'Sora', 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 17px; margin-bottom: 8px; }
+code, .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .9em; }
+.logos { display: flex; gap: 36px; align-items: center; margin-top: auto; }
+.logos img { height: 52px; width: auto; }
+.logos img.cat { height: 40px; }
+
+/* maquetas de pantalla */
+.mock { width: 100%; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.08); font-size: 15px; }
+.mock .bar { background: #f0efec; padding: 8px 12px; font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.mock .bar::before { content: ''; width: 36px; height: 10px; background: radial-gradient(circle, #e0605a 4px, transparent 5px) 0 0/12px 10px repeat-x; }
+.mock .in { padding: 16px 18px; }
+.mock .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0efec; }
+.mock .btn { background: #111; color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+.toggle { width: 38px; height: 22px; border-radius: 99px; background: #cfcdc8; position: relative; }
+.toggle::after { content: ''; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.hl { outline: 3px solid var(--warn); outline-offset: 3px; border-radius: 6px; }
+
+/* barras */
+.bars { width: 100%; }
+.brow { display: grid; grid-template-columns: 190px 1fr 70px; gap: 12px; align-items: center; margin: 7px 0; font-size: 16px; }
+.btrack { height: 22px; background: #ecebe7; border-radius: 6px; overflow: hidden; }
+.bfill { height: 100%; background: var(--c, var(--accent)); border-radius: 6px; transition: width .5s; }
+.bval { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* calculadora */
+.calc select { font: inherit; font-size: 17px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #fff; width: 100%; }
+.calc label { font-size: 14px; font-weight: 600; color: var(--muted); display: block; margin: 0 0 4px; }
+.res { font-family: 'Sora', 'Inter', system-ui, sans-serif; font-size: 54px; font-weight: 800; color: var(--sub); line-height: 1; }
+
+/* predicción */
+.pred { font-size: 24px; margin-bottom: 14px; }
+.pred .blank { display: inline-block; min-width: 130px; border-bottom: 3px solid var(--accent); color: var(--accent); font-weight: 700; text-align: center; }
+.chip { display: inline-block; border: 1px solid var(--border); background: #fff; border-radius: 99px; padding: 6px 14px; font-size: 16px; cursor: pointer; margin: 4px 6px 4px 0; }
+.chip:hover { border-color: var(--accent); }
+
+/* flujo */
+.flow { display: flex; align-items: center; gap: 10px; width: 100%; }
+.flow .card { flex: 1; text-align: center; }
+.flow .arr { font-size: 30px; color: var(--muted); flex: 0 0 auto; }
+.flow .ico { font-size: 40px; display: block; margin-bottom: 6px; }
+
+table.t { border-collapse: collapse; width: 100%; font-size: 17px; background: #fff; border-radius: 10px; overflow: hidden; }
+table.t th, table.t td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+table.t th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: #faf9f7; }
+table.t td.n { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* notas y controles */
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: #fffbea; border-top: 1px solid #e8dca0; padding: 14px 22px 18px; font-size: 16px; display: none; z-index: 5; }
+#notes b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--warn); margin-bottom: 4px; }
+body.notas #notes { display: block; }
+#ui { position: fixed; right: 14px; top: 12px; display: flex; gap: 6px; z-index: 6; }
+#ui button, #ui a { font: 600 13px 'Inter', sans-serif; background: rgba(19,33,58,.72); color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; cursor: pointer; text-decoration: none; }
+#ui button:hover, #ui a:hover { background: rgba(19,33,58,.9); }
+#prog { position: fixed; left: 0; top: 0; height: 4px; background: #6ea0ff; z-index: 6; transition: width .25s; }
+#nav { position: fixed; left: 14px; top: 12px; z-index: 6; color: #fff; background: rgba(19,33,58,.72); border-radius: 10px; padding: 3px; font: 600 13px 'Inter', sans-serif; display: flex; gap: 6px; align-items: center; }
+#nav button { font: 600 18px 'Inter', sans-serif; width: 34px; height: 30px; background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; cursor: pointer; }
+
+/* modo lectura: pantallas estrechas */
+body.lectura { overflow: auto; background: var(--bg); }
+body.lectura #stage { position: static; width: auto; height: auto; transform: none !important; }
+body.lectura .slide { position: relative; display: flex; inset: auto; padding: 34px 20px 46px; border-radius: 0; border-bottom: 8px solid #e8e7e3; overflow: visible; }
+body.lectura .slide h2 { font-size: 27px !important; margin-top: 0 !important; overflow-wrap: anywhere; } body.lectura .sep h2 { font-size: 32px !important; } body.lectura .sep .num { font-size: 64px !important; }
+body.lectura .slide .lead, body.lectura .sep .lead { font-size: 17px !important; }
+body.lectura .slide p, body.lectura .slide li { font-size: 16px; }
+body.lectura .body { flex-direction: column; align-items: stretch; gap: 20px; }
+body.lectura .cards { grid-template-columns: 1fr; }
+body.lectura .flow { flex-direction: column; } body.lectura .flow .arr { transform: rotate(90deg); }
+body.lectura .src, body.lectura .foot { position: static; margin-top: 12px; }
+body.lectura .brow { grid-template-columns: 110px 1fr 56px; font-size: 14px; }
+body.lectura .logos { flex-wrap: wrap; margin-top: 24px; }
+body.lectura table.t { font-size: 13px; } body.lectura table.t th, body.lectura table.t td { padding: 7px 6px; }
+body.lectura #ui, body.lectura #nav, body.lectura #prog { display: none; }
+body.lectura #notes { display: none; }
+body.lectura .nota-lectura { display: block; }
+.nota-lectura { display: none; font-size: 15px; background: #fffbea; border-left: 4px solid var(--warn); padding: 10px 12px; margin-top: 16px; color: #3d3a33; }
+.slide aside.notes { display: none; }
+
+@media print {
+  body { overflow: visible; background: #fff; }
+  #ui, #nav, #prog, #notes { display: none !important; }
+  #stage { position: static; transform: none !important; width: 1280px; height: auto; }
+  .slide { position: relative; display: flex !important; width: 1280px; height: 720px; page-break-after: always; border-radius: 0; }
+  @page { size: 1280px 720px; margin: 0; }
+}
+
+/* añadidos */
+.logobox { background: #fff; border-radius: 10px; padding: 8px 14px; display: inline-flex; }
+.logobox img { height: 56px; width: auto; }
+.shot { width: 100%; border-radius: 8px; margin: 8px 0; border: 1px solid var(--border); }
+pre.code { background: #13213a; color: #dbe3f2; border-radius: 12px; padding: 16px 18px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 15px; line-height: 1.5; white-space: pre-wrap; width: 100%; }
+pre.code .v { color: #fbbf24; }
+body.lectura pre.code { font-size: 13px; }
+body.lectura .logobox img { height: 44px; }
+.cards.preds { gap: 12px; }
+.preds .card { padding: 13px 16px; }
+.preds .q { font-size: 15.5px; color: #45433e; font-style: italic; line-height: 1.35; }
+.preds .q b { font-style: normal; color: var(--text); }
+.preds .a { font-size: 15.5px; margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--border); color: var(--sub); font-weight: 600; line-height: 1.35; }
+.preds .a span { color: var(--muted); font-weight: 500; }
+.news { display: grid; gap: 14px; width: 100%; }
+.news figure { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.news img { max-width: 100%; max-height: 190px; object-fit: contain; border-radius: 6px; }
+.news figcaption { font-size: 14.5px; color: var(--text); margin-top: 8px; line-height: 1.3; text-align: center; }
+.news figcaption b { color: var(--c, var(--accent)); }
+.mapa { display: grid; grid-template-columns: 1fr .85fr 1.35fr .9fr; gap: 14px; width: 100%; align-items: start; }
+.mapa .acto { background: #fff; border: 1px solid var(--border); border-top: 5px solid var(--c); border-radius: 12px; padding: 12px 12px 10px; }
+.mapa h3 { font-size: 15px; color: var(--c); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .06em; }
+.mapa a { display: flex; gap: 8px; align-items: baseline; font-size: 14.5px; line-height: 1.25; color: var(--text); text-decoration: none; padding: 3px 4px; border-radius: 6px; }
+.mapa a:hover { background: #f1f0ec; }
+.mapa a span { flex: none; min-width: 22px; height: 20px; border-radius: 10px; background: var(--c); color: #fff; font-size: 11.5px; font-weight: 700; display: inline-grid; place-items: center; }
+.mapa a.nuevo::after { content: 'nuevo'; font-size: 10px; font-weight: 700; color: var(--c); border: 1px solid var(--c); border-radius: 99px; padding: 0 5px; margin-left: 4px; }
+.tl { list-style: none; padding: 0 !important; border-left: 3px solid var(--border); margin-left: 8px; }
+.tl li { position: relative; padding-left: 18px; margin: 0 0 9px !important; font-size: 16.5px !important; line-height: 1.3; }
+.tl li::before { content: ''; position: absolute; left: -9px; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: var(--c, var(--accent)); border: 2px solid #fff; }
+.tl li b { color: var(--c, var(--accent)); }
+.tl li.hoy::before { background: var(--warn); }
+.pdf { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; font-family: Georgia, serif; font-size: 15px; line-height: 1.5; color: #333; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+.pdf .oculto { color: #fff; background: #fff; transition: all .4s; }
+.pdf:hover .oculto, .pdf.ver .oculto { color: var(--bad); background: #fde8e8; }
+body.lectura .mapa { grid-template-columns: 1fr; }
+body.lectura .news { grid-template-columns: 1fr !important; }
+.precios td { vertical-align: top; font-size: 16.5px; }
+.precios td span { font-size: 13.5px; color: var(--muted); }
+.precios td i { display: block; font-style: normal; font-weight: 700; font-family: 'Sora', 'Inter', system-ui, sans-serif; color: var(--warn); margin-top: 2px; }
+.mapa.v2 { grid-template-columns: .95fr .8fr 2fr .95fr; }
+.mapa .acto.dos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6px; align-content: start; }
+.mapa .acto.dos h3 { grid-column: 1 / -1; }
+body.lectura .mapa .acto.dos { grid-template-columns: 1fr; }
+/* ── transiciones entre diapositivas ── */
+.slide { display: flex; opacity: 0; visibility: hidden; transform: translateX(46px) scale(.985); pointer-events: none;
+  transition: opacity .45s ease, transform .65s cubic-bezier(.2,.75,.2,1), visibility 0s linear .65s; }
+.slide.on { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+#stage.atras .slide:not(.on) { transform: translateX(-46px) scale(.985); }
+@keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+.slide.on .cards > *, .slide.on .flow > *, .slide.on .news > *, .slide.on .mapa > * { animation: subir .6s cubic-bezier(.2,.75,.2,1) both; }
+.slide.on .cards > *:nth-child(2), .slide.on .flow > *:nth-child(2), .slide.on .news > *:nth-child(2), .slide.on .mapa > *:nth-child(2) { animation-delay: .07s; }
+.slide.on .cards > *:nth-child(3), .slide.on .flow > *:nth-child(3), .slide.on .news > *:nth-child(3), .slide.on .mapa > *:nth-child(3) { animation-delay: .14s; }
+.slide.on .cards > *:nth-child(4), .slide.on .flow > *:nth-child(4), .slide.on .news > *:nth-child(4), .slide.on .mapa > *:nth-child(4) { animation-delay: .21s; }
+.slide.on .cards > *:nth-child(5), .slide.on .flow > *:nth-child(5), .slide.on .mapa > *:nth-child(5) { animation-delay: .28s; }
+.slide.on .cards > *:nth-child(6), .slide.on .flow > *:nth-child(6) { animation-delay: .35s; }
+.slide.on .flow > *:nth-child(7) { animation-delay: .42s; }
+.slide.on > .note-box, .slide.on .body .note-box { animation: subir .6s .3s cubic-bezier(.2,.75,.2,1) both; }
+
+/* ── acto 4: la explosión de inteligencia ── */
+.fx { background: #05060f; color: #e8ecff; }
+.fx::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(900px 520px at 85% -10%, rgba(124,58,237,.34), transparent 60%), radial-gradient(760px 520px at -10% 115%, rgba(6,182,212,.24), transparent 60%); }
+.fx > :not(.src):not(.foot):not(canvas):not(aside) { position: relative; z-index: 1; }
+.fx .src, .fx .foot { z-index: 1; color: #8b93b8; }
+.fx canvas.bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.fx h2 { color: #fff; }
+.fx .lead { color: #aab3d6; }
+.fx p, .fx li { color: #d5dbf5; }
+.fx .card { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.11); color: #e8ecff; backdrop-filter: blur(6px); }
+.fx .card h3 { color: #fff; }
+.fx .card p { color: #c3cbee; }
+.fx .note-box { background: rgba(255,255,255,.06); color: #e8ecff; border-left-color: var(--c, #5eead4); }
+.fx .glowc { border-top: 3px solid var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.03), 0 18px 50px -22px var(--c); }
+.grad { background: linear-gradient(90deg, #5eead4, #a78bfa 50%, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fx-sep { justify-content: center; }
+.fx-num { font-size: 150px !important; background: linear-gradient(180deg, #a78bfa, rgba(167,139,250,0)); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.fx-title { font-size: 76px !important; letter-spacing: -.03em; line-height: 1.02 !important; }
+.slide.on .fx-title { animation: titulo 1.4s cubic-bezier(.2,.75,.2,1) both; }
+.slide.on.fx-sep .lead { animation: subir 1s .6s both; }
+@keyframes titulo { from { opacity: 0; letter-spacing: .12em; filter: blur(12px); } to { opacity: 1; letter-spacing: -.03em; filter: none; } }
+.mega { font-family: 'Sora', 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; color: var(--c, #5eead4); text-shadow: 0 0 28px color-mix(in srgb, var(--c, #5eead4) 45%, transparent); margin-bottom: 8px; }
+.fx .card h3 + p, .fx .mega + p { margin-top: 4px; }
+.meter { position: relative; height: 10px; border-radius: 99px; background: rgba(255,255,255,.1); margin: 16px 0 22px; }
+.meter i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg, #5eead4, #a78bfa); box-shadow: 0 0 18px #5eead4; }
+.slide.on .meter i { animation: llenar 1.6s .3s cubic-bezier(.2,.75,.2,1) both; }
+@keyframes llenar { from { width: 0; } }
+.meter b { position: absolute; top: 14px; transform: translateX(-50%); font-size: 11.5px; font-weight: 600; color: #8b93b8; white-space: nowrap; }
+.meter b::before { content: ''; position: absolute; left: 50%; top: -18px; width: 2px; height: 14px; background: rgba(255,255,255,.35); }
+/* bucle */
+.loopbox { flex: 1.05; display: flex; justify-content: center; }
+.loop { width: 100%; max-width: 470px; overflow: visible; }
+.loop .node { fill: #0b1030; stroke: rgba(255,255,255,.25); stroke-width: 1.5; }
+.loop .ico { font-size: 28px; text-anchor: middle; }
+.loop .lbl { fill: #c3cbee; font: 600 15px Inter, sans-serif; text-anchor: middle; }
+.loop .comet { fill: #fff; }
+.loop .ctr { fill: #fff; font: 800 46px Sora, sans-serif; text-anchor: middle; }
+.loop .ctr2 { fill: #8b93b8; font: 500 14px Inter, sans-serif; text-anchor: middle; letter-spacing: .08em; text-transform: uppercase; }
+.loop .ring { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.slide.on .loop .ring { animation: trazar 1.8s cubic-bezier(.6,0,.2,1) both; }
+@keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.quote { font-family: 'Sora', 'Inter', system-ui, sans-serif; font-size: 27px; font-weight: 700; line-height: 1.25; color: #fff; }
+.quote span { display: block; font: 500 15px Inter, sans-serif; color: #8b93b8; margin-top: 10px; letter-spacing: .06em; text-transform: uppercase; }
+/* horizonte */
+.hzwrap { flex: 1.45; min-width: 0; }
+.hzwrap svg, .fcwrap svg { width: 100%; height: auto; overflow: visible; }
+.hzside label { font-size: 17px; color: #d5dbf5; display: block; }
+.hzside label b { font-family: Sora, sans-serif; font-size: 24px; color: #f472b6; }
+.hzside input[type=range] { width: 100%; margin: 14px 0 10px; accent-color: #f472b6; }
+.hzbtn { display: flex; flex-wrap: wrap; gap: 6px; }
+.hzbtn button { font: 600 12.5px Inter, sans-serif; color: #c3cbee; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 99px; padding: 5px 10px; cursor: pointer; }
+.hzbtn button.on { background: #f472b6; color: #05060f; border-color: #f472b6; }
+.hzout { margin-top: 16px; display: grid; gap: 8px; }
+.hzout div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 12px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); font-size: 15px; color: #c3cbee; }
+.hzout div b { font-family: Sora, sans-serif; font-size: 19px; color: #fff; white-space: nowrap; }
+svg .ax { stroke: rgba(255,255,255,.12); stroke-width: 1; }
+svg .axt { fill: #8b93b8; font: 500 15px Inter, sans-serif; }
+svg .thr { stroke: rgba(251,191,36,.45); stroke-dasharray: 4 5; }
+svg .thrt { fill: #fbbf24; font: 600 15px Inter, sans-serif; }
+svg .meas { fill: none; stroke: #5eead4; stroke-width: 3; filter: drop-shadow(0 0 6px #5eead4); stroke-dasharray: 1; }
+svg .proj { fill: none; stroke: #f472b6; stroke-width: 3; stroke-dasharray: 8 7; filter: drop-shadow(0 0 7px #f472b6); }
+svg .pt { fill: #05060f; stroke: #5eead4; stroke-width: 2.5; }
+svg .ptl { fill: #e8ecff; font: 600 15px Inter, sans-serif; }
+svg .star { fill: #fbbf24; filter: drop-shadow(0 0 6px #fbbf24); }
+svg .hoyl { stroke: rgba(255,255,255,.5); stroke-dasharray: 2 4; }
+svg .hoyt { fill: #fff; font: 700 15px Inter, sans-serif; }
+.slide.on svg .meas { animation: trazar 1.8s .2s cubic-bezier(.6,0,.2,1) both; }
+.slide.on svg .pt, .slide.on svg .ptl { animation: aparecer .5s both; animation-delay: calc(.25s + var(--k, 0) * .22s); }
+.slide.on svg .proj { animation: aparecer 1s 1.9s both; }
+.slide.on svg .thr, .slide.on svg .thrt { animation: aparecer .8s 1.5s both; }
+svg .pulse { fill: #f472b6; transform-box: fill-box; transform-origin: center; animation: latir 1.6s infinite; }
+@keyframes latir { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+/* previsiones */
+.fcwrap { flex: 1.3; min-width: 0; }
+svg .fcl { fill: none; stroke: #f472b6; stroke-width: 3.5; filter: drop-shadow(0 0 8px #f472b6); stroke-dasharray: 1; }
+svg .diag { stroke: rgba(255,255,255,.4); stroke-dasharray: 5 6; }
+svg .fcp { fill: #05060f; stroke: #f472b6; stroke-width: 3; }
+svg .fct { fill: #fff; font: 800 18px Sora, sans-serif; }
+svg .fcs { fill: #aab3d6; font: 500 14px Inter, sans-serif; }
+.slide.on svg .fcl { animation: trazar 2.2s .3s cubic-bezier(.6,0,.2,1) both; }
+.slide.on svg .fcp, .slide.on svg .fct, .slide.on svg .fcs { animation: aparecer .5s both; animation-delay: calc(.4s + var(--k, 0) * .5s); }
+/* combustible y dinero */
+.spark { width: 100%; height: 60px; margin-top: 10px; }
+.spark path { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; filter: drop-shadow(0 0 6px var(--c)); }
+.slide.on .spark path { animation: trazar 1.6s .4s cubic-bezier(.6,0,.2,1) both; }
+.capex { display: grid; gap: 14px; margin-top: 14px; }
+.cx { display: grid; grid-template-columns: 56px 1fr 70px; align-items: center; gap: 12px; }
+.cx span { font: 700 18px Sora, sans-serif; color: #aab3d6; }
+.cx b { font: 800 30px Sora, sans-serif; color: #fff; text-align: right; }
+.cbar { height: 46px; border-radius: 10px; background: rgba(255,255,255,.05); overflow: hidden; }
+.cbar i { display: block; height: 100%; width: var(--w); border-radius: 10px; background: linear-gradient(90deg, #334155, #64748b); }
+.cx.hot .cbar i { background: linear-gradient(90deg, #a78bfa, #f472b6); box-shadow: 0 0 30px #f472b6; }
+.slide.on .cbar i { animation: llenar 1.5s .3s cubic-bezier(.2,.75,.2,1) both; }
+.slide.on .cx.hot .cbar i { animation-delay: .7s; }
+/* cronología */
+.tlx { position: relative; flex: 1; display: grid; grid-template-columns: repeat(9, 1fr); margin: 10px 0 40px; }
+.tlx .line { position: absolute; left: 0; right: 33.3%; top: 50%; height: 3px; background: linear-gradient(90deg, #5eead4, #a78bfa); box-shadow: 0 0 14px #a78bfa; }
+.tlx .line.fut { left: 66.7%; right: 0; background: repeating-linear-gradient(90deg, #f472b6 0 10px, transparent 10px 18px); box-shadow: none; }
+.slide.on .tlx .line:not(.fut) { animation: crecer 1.6s cubic-bezier(.6,0,.2,1) both; transform-origin: left; }
+.slide.on .tlx .line.fut { animation: aparecer 1s 1.4s both; }
+@keyframes crecer { from { transform: scaleX(0); } }
+.tlx .it { position: relative; }
+.tlx .it i { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -6.5px 0 0 -8px; border-radius: 50%; background: #5eead4; box-shadow: 0 0 14px #5eead4; }
+.tlx .it.fut i { background: #05060f; border: 2.5px solid #f472b6; box-shadow: 0 0 12px #f472b6; }
+.tlx .it.hoy i { background: #fbbf24; box-shadow: 0 0 0 0 rgba(251,191,36,.7); animation: faro 1.8s infinite; }
+@keyframes faro { 0% { box-shadow: 0 0 0 0 rgba(251,191,36,.7); } 100% { box-shadow: 0 0 0 22px rgba(251,191,36,0); } }
+.tlx .tx { position: absolute; left: -42%; right: -42%; font-size: 13.5px; line-height: 1.3; color: #c3cbee; padding: 10px; border-radius: 10px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.1); }
+.tlx .tx { font-size: 14px; }
+.tlx .tx b { display: block; font: 700 13px Sora, sans-serif; color: #5eead4; margin-bottom: 3px; }
+.tlx .it.fut .tx { border-style: dashed; border-color: rgba(244,114,182,.5); }
+.tlx .it.fut .tx b { color: #f472b6; }
+.tlx .it.hoy .tx b { color: #fbbf24; }
+.tlx .up .tx { bottom: calc(50% + 22px); }
+.tlx .dn .tx { top: calc(50% + 22px); }
+.slide.on .tlx .it { animation: subir .55s both; animation-delay: calc(.3s + var(--k) * .17s); }
+.ico2 { font-size: 30px; display: block; margin-bottom: 6px; }
+/* modo lectura y movimiento reducido */
+body.lectura .slide { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+body.lectura .fx-title { font-size: 40px !important; }
+body.lectura .tlx { display: block; margin: 0; }
+body.lectura .tlx .line { display: none; }
+body.lectura .tlx .it { margin-bottom: 10px; }
+body.lectura .tlx .it i { display: none; }
+body.lectura .tlx .tx { position: static; }
+body.lectura .loopbox, body.lectura .hzwrap, body.lectura .fcwrap { width: 100%; }
+body.lectura .cx { grid-template-columns: 46px 1fr 60px; }
+@media (prefers-reduced-motion: reduce) { .slide, .slide * { transition: none !important; animation: none !important; } }
+
+.mapa.v3 { align-self: flex-start; margin-top: 18px; }
+.mapa.v3 a { font-size: 13.5px; padding: 2px 4px; }
+.mapa.v3 { grid-template-columns: 1fr 2fr 1.05fr 1fr; gap: 12px; }
+.mapa .pila { display: grid; gap: 12px; align-content: start; }
+.fig.alta img{max-height:500px}
+.mini p,.mini li{font-size:17px}
+body.lectura table.t{display:block;overflow-x:auto;max-width:100%}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="nav"><button id="prev" aria-label="Anterior">‹</button><span id="count"></span><button id="next" aria-label="Siguiente">›</button></div>
+<div id="ui">
+  <button id="bNotas" title="Notas (N)">Notas</button>
+  <button id="bFull" title="Pantalla completa (F)">Pantalla completa</button>
+  <a href="../">Portal del curso</a>
+</div>
+
+<main id="stage">
+
+<!-- 1 -->
+<section class="slide dark">
+  <div class="kicker" style="--c:#9cc0ff">PymIA · Entrenamiento empresarial con IA · Sesión 2 · El juego de equipo</div>
+  <h2 style="font-size:64px;max-width:1000px;margin-top:40px">Reuniones, manual de la casa y bandeja de entrada</h2>
+  <p class="lead" style="font-size:24px;max-width:900px">Tres apps para tres trabajos que toda empresa repite cada semana, y cómo comprobar lo que escriben antes de usarlo.</p>
+  <p style="font-size:18px;color:#c9d3e6">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche</p>
+  <div class="logos"><span style="font-size:16px;color:#c9d3e6">PymIA · fborrasumh.github.io/pymia</span></div>
+  <aside class="notes">Sesión de 2 h 30 min: 15 minutos de entrada, unos 40 por app (10 de demostración y 30 de práctica) y 15 de cierre. Quien no traiga material usa el kit de prácticas del portal: Riegos Vega Baja S.L., una empresa ficticia.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Hoy</div>
+  <h2>Al acabar la sesión tendrás</h2>
+  <div class="body"><div class="cards c3"><div class="card"><span class="step-n">1</span><h3>Un acta con tareas</h3><p>De una reunión tuya, con responsable y plazo en cada tarea.</p></div><div class="card"><span class="step-n">2</span><h3>Preguntas frecuentes</h3><p>Las de tu empresa, respondidas con citas a tus documentos.</p></div><div class="card"><span class="step-n">3</span><h3>Tu bandeja ordenada</h3><p>Por urgencia, con borradores de respuesta para revisar.</p></div></div></div>
+  <div class="note-box "><b>Necesitas:</b> tu clave de IA de la sesión 1, las notas de una reunión, de 3 a 5 documentos de la casa y de 5 a 10 correos típicos, sin datos personales. ¿No los tienes? Descarga el <a href="../kit/pymia-kit-sesion2.zip" download><b>kit de la sesión 2</b></a>.</div>
+  <aside class="notes">Son los tres entregables de la sesión.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">El reparto</div>
+  <h2>Tres apps, una misma forma de trabajar</h2>
+  <div class="body"><div class="col "><table class="t"><tr><th>App</th><th>Le das</th><th>Te devuelve</th><th>El código comprueba</th></tr><tr><td><b>ActaAI</b></td><td>Notas o audio de una reunión</td><td>Acta, acuerdos y tareas</td><td>Que cada acuerdo cite tus notas</td></tr><tr><td><b>LibretIA</b></td><td>De 3 a 5 documentos de la casa</td><td>Respuestas y preguntas frecuentes</td><td>Citas y cifras contra tus documentos</td></tr><tr><td><b>MatrIA</b></td><td>Correos, ofertas o encargos</td><td>Bandeja ordenada, valoraciones y borradores</td><td>Cada cita contra lo que pegaste</td></tr></table></div></div>
+  <div class="note-box warn">En las tres, antes del primer envío ves lo que va a salir de tu ordenador. <b>Léelo.</b> Los correos, DNI y teléfonos van enmascarados; los nombres, no.</div>
+  <aside class="notes">La columna de la derecha es la que las diferencia de un chat: hay una comprobación que no hace la IA.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide dark sep" style="--c:#6ea0ff">
+  <div class="num">1</div>
+  <h2>ActaAI: de las notas al acta</h2>
+  <p class="lead">La reunión, la transcripción y el acta comprobada.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 1 · El problema</div>
+  <h2>Lo que se acuerda y no se escribe, se pierde</h2>
+  <div class="body"><div class="col "><ul><li>Nadie recuerda quién se encargaba de qué ni para cuándo.</li><li>Las notas solo las entiende quien las tomó.</li><li>El acta «ya se hará» y se hace tarde o no se hace.</li></ul></div><div class="col narrow"><div class="note-box ok">La IA es buena en esto: <b>ordenar un texto que ya tienes</b>.</div><div class="note-box warn">Y es mala en esto otro: <b>callarse cuando falta un dato</b>. Por eso cada acuerdo lleva su cita.</div></div></div>
+  <aside class="notes">Pregunta al grupo cuánto tardan en enviar el acta de una reunión, si es que la hacen.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 1 · Paso 1</div>
+  <h2>Primero, lo que ya sabes tú</h2>
+  <div class="body"><div class="col "><div style="text-align:center"><img src="img/acta-tipos.webp" alt="Los cinco tipos de acta de ActaAI" style="max-width:100%;max-height:230px;border-radius:10px;border:1px solid var(--border)"><p style="font-size:15px;color:var(--muted);margin:4px 0 8px">Los cinco tipos de acta. Para una reunión de equipo: «Acta formal» o «Solo acuerdos».</p></div><ul><li>Fecha, lugar, asistentes y orden del día los escribes tú. Pasan al acta <b>tal cual</b>.</li><li>Escribe el cargo tras un guion: «Toni - comercial».</li><li>Apunta también a los ausentes: la app avisa si una tarea cae en alguien que no estaba.</li></ul></div></div>
+  <aside class="notes">Si los asistentes no se rellenan, la comprobación de responsables no sirve.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 1 · Paso 2</div>
+  <h2>Tres formas de darle la reunión</h2>
+  <div class="body"><div class="col "><div class="cards c3"><div class="card"><h3>Pegar tus notas</h3><p>Lo más sencillo y lo más discreto. Sirven notas de telegrama.</p></div><div class="card"><h3>Subir el audio</h3><p>Lo transcribe OpenAI o Gemini con tu clave. Claude no transcribe audio.</p></div><div class="card"><h3>Grabar en directo</h3><p>Solo en Chrome. Es gratis, pero el audio pasa por los servidores de Google.</p></div></div><div class="note-box warn">El audio no se puede enmascarar. Pide permiso a quien asiste antes de grabar y no lo uses en reuniones confidenciales.</div><div class="note-box ">Revisa la transcripción antes de seguir: <b>el acta solo puede contar lo que esté ahí</b>.</div></div></div>
+  <aside class="notes">Con el kit se pegan las notas: carpeta 1_ActaAI.</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 1 · Paso 3</div>
+  <h2>Un acuerdo con respaldo y otro sin él</h2>
+  <div class="body"><div class="col "><div style="text-align:center"><img src="img/acta-bien.webp" alt="Acuerdo con responsable, plazo, votación y cita encontrada" style="max-width:100%;max-height:195px;border-radius:10px;border:1px solid var(--border)"><p style="font-size:15px;color:var(--muted);margin:4px 0 8px">✓ La cita está en la transcripción.</p></div><div style="text-align:center"><img src="img/acta-mal.webp" alt="Acuerdo con dos avisos: el responsable no asistió y no hay cita verificada" style="max-width:100%;max-height:195px;border-radius:10px;border:1px solid var(--border)"><p style="font-size:15px;color:var(--muted);margin:4px 0 8px">⚠ Ni la cita ni el responsable aparecen.</p></div></div></div>
+  <div class="src">Ejemplo incluido en ActaAI, con respuestas preparadas que pasan por las mismas comprobaciones.</div>
+  <aside class="notes">Es el ejemplo de la app, que se abre sin clave. El segundo acuerdo es verosímil, y ahí está el peligro.</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 1 · Paso 3</div>
+  <h2>Lo que comprueba el código</h2>
+  <div class="body"><figure class="fig alta"><img src="img/acta-comprob.webp" alt="Lista de comprobaciones de ActaAI"></figure><div class="col narrow"><ul><li>Acuerdos y temas con <b>cita verificada</b>.</li><li>Responsables que <b>no estaban</b> en la reunión.</li><li>Puntos del orden del día <b>sin tratar</b>.</li><li><b>Cifras</b> que no aparecen en tus notas.</li></ul><div class="note-box warn">El código ve lo que sobra. <b>Lo que falta lo ves tú.</b></div></div></div>
+  <aside class="notes">Insiste en la nota: ninguna comprobación detecta un acuerdo olvidado si estaba en las notas y la IA no lo recogió.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 1 · Práctica · 30 min</div>
+  <h2>Tu acta, con lupa</h2>
+  <div class="body"><div class="col "><ol style="padding-left:1.2em"><li>Elige el tipo de acta y escribe asistentes, ausentes y orden del día.</li><li>Pega tus notas y pulsa <b>Redactar el acta</b>.</li><li>Repasa los avisos ⚠ uno a uno.</li><li>Compara con tus notas: ¿falta algún acuerdo?</li><li>Descarga el Word.</li></ol></div><div class="col "><div class="note-box "><b>Con el kit, busca estas tres trampas</b></div><ul><li>El segundo proveedor: ¿se decidió algo?</li><li>Una tarea para Irene, que no estaba.</li><li>La tarifa: ¿sube un 3 % o un 4 %?</li></ul></div></div>
+  <aside class="notes">Soluciones: el segundo proveedor no se decidió, solo se pidieron precios. Irene figura como ausente y tiene una tarea, así que hay que avisarla. La tarifa sube un 3 % en programadores y un 4 % en tubería y goteros.</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide dark sep" style="--c:#f59e0b">
+  <div class="num">2</div>
+  <h2>LibretIA: el manual de la casa</h2>
+  <p class="lead">Un cuaderno con los documentos que tu equipo consulta a menudo.</p>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 2 · Para qué</div>
+  <h2>La pregunta que te hacen tres veces por semana</h2>
+  <div class="body"><div class="col "><ul><li>«¿Cuánta garantía tiene esto?»</li><li>«¿A partir de cuánto son gratis los portes?»</li><li>«¿Quién lleva las devoluciones?»</li></ul><div class="note-box ">La respuesta está escrita, pero en cuatro documentos distintos y en la cabeza de una persona.</div></div><div class="col narrow"><div class="note-box ok"><b>Buenos candidatos:</b> condiciones de venta, tarifa, procedimientos y plan de acogida.</div><div class="note-box warn"><b>No subas</b> contratos con nombres, nóminas ni fichas de clientes.</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 2 · Fuentes</div>
+  <h2>De 3 a 5 documentos que uses de verdad</h2>
+  <div class="body"><figure class="fig "><img src="img/libreta-fuentes.webp" alt="Cuaderno de LibretIA con las cuatro fuentes del kit"><figcaption>El cuaderno del kit, con sus cuatro fuentes.</figcaption></figure><div class="col "><ul><li>Admite PDF, Word, PowerPoint, TXT, Markdown y CSV.</li><li>Se leen y se indexan <b>en tu navegador</b>.</li><li>Solo salen tu pregunta y los fragmentos que hacen falta.</li></ul><div class="note-box warn">Un PDF escaneado es una foto: la app no puede leerlo.</div></div></div>
+  <aside class="notes">Una tarifa de Excel se guarda antes como CSV.</aside>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 2 · Buscar</div>
+  <h2>Busca por palabras, no por sentido</h2>
+  <div class="body"><figure class="fig alta"><img src="img/libreta-busca.webp" alt="Resultados de una búsqueda local en los documentos"><figcaption>La búsqueda local no usa la IA ni la red.</figcaption></figure><div class="col narrow"><ul><li>Si el documento dice «portes», pregunta por <b>portes</b>, no por «gastos de envío».</li><li>Prueba antes la palabra en <b>Buscar en tus fuentes</b>: es gratis e instantáneo.</li></ul><div class="note-box ">Si una respuesta sale pobre, casi siempre es que no encontró el fragmento. Cambia las palabras, no el modelo.</div></div></div>
+  <aside class="notes">Es el límite más importante de la app y el que más confunde al principio.</aside>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 2 · Preguntar</div>
+  <h2>Cada frase, con su número</h2>
+  <div class="body"><figure class="fig alta"><img src="img/libreta-chat.webp" alt="Respuesta de LibretIA con citas numeradas y avisos del código"><figcaption>Ejemplo de la app: cada número abre el pasaje.</figcaption></figure><div class="col narrow"><ul><li>Pulsa el <b>número</b> y lee el pasaje original.</li><li>Debajo, el código dice qué citas y cifras ha encontrado.</li><li>Si no está en tus documentos, debe decir que no lo sabe.</li></ul><div class="note-box warn">Una cita correcta no arregla un documento viejo: si está mal escrito, la respuesta también estará mal.</div></div></div>
+  <aside class="notes">Prueba una pregunta cuya respuesta no esté: por ejemplo, si se hacen envíos a Canarias.</aside>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 2 · Material</div>
+  <h2>De los documentos a las preguntas frecuentes</h2>
+  <div class="body"><div class="col "><div style="text-align:center"><img src="img/libreta-material.webp" alt="Materiales que genera LibretIA: resumen, guía, preguntas frecuentes, cronología, documento informativo, mapa y métodos" style="max-width:100%;max-height:230px;border-radius:10px;border:1px solid var(--border)"></div><div class="cards c2"><div class="card"><h3>Preguntas frecuentes</h3><p>Para atención al cliente. Es el entregable de hoy.</p></div><div class="card"><h3>Instrucción propia</h3><p>«Escribe una guía de la primera semana para una persona nueva, en una página».</p></div></div></div></div>
+  <aside class="notes">Cada nota se guarda con sus comprobaciones y se exporta a Word.</aside>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 2 · Práctica · 30 min</div>
+  <h2>Tu manual, a prueba</h2>
+  <div class="body"><div class="col "><ol style="padding-left:1.2em"><li>Crea un cuaderno y sube de 3 a 5 documentos.</li><li>Haz las tres preguntas que más te repiten.</li><li>Haz una cuya respuesta <b>no</b> esté.</li><li>Genera las <b>Preguntas frecuentes</b> y revísalas.</li><li>Exporta el cuaderno a Word.</li></ol></div><div class="col "><div class="note-box "><b>Con el kit, pregunta:</b> «¿Cuánta garantía tienen los programadores?»</div><div class="note-box warn">Abre las citas. ¿Dicen lo mismo todos los documentos?</div></div></div>
+  <aside class="notes">Solución: las condiciones de venta dicen tres años y el procedimiento de devoluciones, revisado en marzo de 2025, dice dos. La IA no puede saber cuál vale: lo decide la empresa y corrige el documento.</aside>
+</section>
+
+<!-- 18 -->
+<section class="slide dark sep" style="--c:#34d399">
+  <div class="num">3</div>
+  <h2>MatrIA: la bandeja de entrada</h2>
+  <p class="lead">Una IA redacta, otra critica y una tercera decide. Después decides tú.</p>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 3 · Cómo se usa</div>
+  <h2>Le escribes como a una compañera</h2>
+  <div class="body"><div class="col "><div class="flow"><div class="card"><span class="ico">💬</span><h3>Se lo pides</h3><p>«Ordena esta bandeja», «valora esta oferta». El código reconoce la tarea.</p></div><div class="arr">→</div><div class="card"><span class="ico">👥</span><h3>Tres papeles</h3><p>Uno redacta, otro critica y el tercero decide.</p></div><div class="arr">→</div><div class="card"><span class="ico">🔎</span><h3>El código</h3><p>Busca cada cita en tu material.</p></div><div class="arr">→</div><div class="card"><span class="ico">✅</span><h3>Tú decides</h3><p>Aceptas, corriges o descartas.</p></div></div><div class="note-box ">Ábrela desde el portal: <a href="https://fborrasumh.github.io/matria/?perfil=empresa" target="_blank" rel="noopener"><b>MatrIA</b></a> entra directamente en el perfil «Empresa o pyme».</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 3 · Las tareas</div>
+  <h2>Cuatro encargos para empezar</h2>
+  <div class="body"><div class="col "><table class="t"><tr><th>Le pides</th><th>Le das</th><th>Te devuelve</th></tr><tr><td>Ordenar la bandeja</td><td>Los correos, pegados uno detrás de otro</td><td>Prioridades, plazos y borradores</td></tr><tr><td>Valorar una oferta</td><td>El documento del proveedor</td><td>Puntuación por criterios, con citas</td></tr><tr><td>Responder un correo</td><td>El correo y qué quieres decir</td><td>Un borrador para revisar</td></tr><tr><td>Hacer el seguimiento</td><td>El expediente</td><td>Pendientes y próximos pasos</td></tr></table></div></div>
+  <div class="note-box "><b>Rápido</b> hace una llamada. <b>Revisado</b> usa los tres papeles: tarda y cuesta más. Déjalo para lo que importa.</div>
+  <aside class="notes">El catálogo completo está en la propia app.</aside>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 3 · Una oferta</div>
+  <h2>Una nota sin cita no es una nota</h2>
+  <div class="body"><figure class="fig alta"><img src="img/matria-citas.webp" alt="Puntuación por dimensiones con las citas del documento"><figcaption>«Riesgos» no tiene respaldo y no cuenta en la media.</figcaption></figure><div class="col narrow"><ul><li>Cada criterio lleva una <b>frase literal</b> de la oferta.</li><li>Lo que la oferta no dice queda <b>sin evidencia</b>.</li><li>Eso te da la siguiente pregunta para el proveedor.</li></ul><div class="note-box warn">Lo que dice una oferta lo dice quien vende. La cita prueba que está escrito, no que sea verdad.</div></div></div>
+  <aside class="notes">Es el ejemplo de la app: una oferta de cajas de un proveedor ficticio.</aside>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 3 · Los revisores</div>
+  <h2>Que critique otro distinto</h2>
+  <div class="body"><div class="col "><div style="text-align:center"><img src="img/matria-traza.webp" alt="Traza de la revisión: una crítica integrada y otra rechazada" style="max-width:100%;max-height:300px;border-radius:10px;border:1px solid var(--border)"><p style="font-size:15px;color:var(--muted);margin:4px 0 8px">Cada crítica queda escrita, y también si se aceptó.</p></div><ul><li>En <b>Criterio</b> eliges qué proveedor hace cada papel.</li><li>Con un solo proveedor funciona, pero la crítica es menos independiente.</li></ul></div></div>
+  <aside class="notes">Con una sola clave se puede hacer toda la práctica.</aside>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 3 · Tu decisión</div>
+  <h2>Lo que corriges, lo aprende</h2>
+  <div class="body"><figure class="fig "><img src="img/matria-decision.webp" alt="Panel para aceptar, descartar o corregir un resultado"></figure><div class="col "><ul><li>Escribe qué cambiarías y márcalo como <b>criterio</b>: entrará en las próximas tareas.</li><li>Cada decisión queda en el expediente.</li><li>La agenda de <b>Hoy</b> la calcula el código con plazos y pendientes.</li></ul><div class="note-box warn">Todo vive en tu navegador. Descarga una copia de vez en cuando: si borras los datos del navegador, se pierde.</div></div></div>
+  <aside class="notes">No se reentrena ningún modelo: el criterio se añade a cada petición.</aside>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 3 · Práctica · 30 min</div>
+  <h2>Tu bandeja del lunes</h2>
+  <div class="body"><div class="col "><ol style="padding-left:1.2em"><li>Copia de 5 a 10 correos y quita nombres y datos personales.</li><li>Pídele que ordene la bandeja, en modo <b>Revisado</b>.</li><li>¿Estás de acuerdo con el orden? Corrige lo que no.</li><li>Pide el borrador de respuesta del más urgente.</li><li>Acepta, corrige o descarta.</li></ol></div><div class="col "><div class="note-box "><b>Con el kit, fíjate en:</b></div><ul><li>Qué pone primero: ¿el cliente parado o la gestoría?</li><li>El correo que pide 390 € por un premio.</li><li>El que está escrito en portugués.</li></ul></div></div>
+  <aside class="notes">El Azud tiene la instalación parada y pide fecha hoy; la gestoría vence mañana a las 12:00. El correo de los premios tiene todas las señales de una estafa: no se paga ni se contesta. Al portugués se le puede pedir respuesta en su idioma.</aside>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 3 · Antes de enviar</div>
+  <h2>Cuatro preguntas para cualquier borrador</h2>
+  <div class="body"><div class="col "><ol style="padding-left:1.2em"><li>¿Promete algo que <b>no puedo cumplir</b>? Fechas, precios, descuentos.</li><li>¿Hay alguna cifra que <b>no di yo</b>?</li><li>¿Falta algo que sí estaba en el original?</li><li>¿Lo <b>firmaría</b> tal cual?</li></ol></div><div class="col narrow"><div class="note-box ok">Ninguna de las tres apps envía nada. El botón de enviar lo pulsas tú, en tu correo.</div></div></div>
+</section>
+
+<!-- 26 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 3 · Si algo se atasca</div>
+  <h2>Problemas frecuentes</h2>
+  <div class="body"><div class="cards c3"><div class="card"><h3>Muchos ⚠ en el acta</h3><p>Notas muy escuetas. Añade una frase por acuerdo y repite.</p></div><div class="card"><h3>«No aparece en las fuentes»</h3><p>Usa la misma palabra que el documento.</p></div><div class="card"><h3>El PDF no se lee</h3><p>Está escaneado. Busca el Word original o cópialo como texto.</p></div><div class="card"><h3>MatrIA elige otra tarea</h3><p>Cámbiala en el catálogo de tareas.</p></div><div class="card"><h3>Tarda mucho</h3><p>Usa el modo Rápido o baja las vueltas a una.</p></div><div class="card"><h3>No tengo clave</h3><p>Abre el ejemplo de cada app o trabaja en pareja.</p></div></div></div>
+</section>
+
+<!-- 27 -->
+<section class="slide">
+  <div class="kicker" style="--c:var(--int)">Acto 3 · Próxima sesión</div>
+  <h2>Para la sesión 3: Jugar en Europa</h2>
+  <div class="body"><div class="col "><ul><li>Los datos básicos de tu empresa: antigüedad, plantilla, ventas y mercados.</li><li>Un producto o servicio que quieras vender fuera.</li><li>Una idea de proyecto de I+D+i y, si la tienes, las bases de una convocatoria.</li></ul><div class="note-box ok"><b>Entregables de hoy:</b> acta con tareas, preguntas frecuentes con citas y bandeja ordenada.</div></div></div>
+</section>
+
+<!-- 28 -->
+<section class="slide dark">
+  <div class="kicker" style="--c:#9cc0ff">Para recordar</div>
+  <h2 style="font-size:50px;margin-top:30px;max-width:1080px">Una cita te dice de dónde sale. Si es verdad, lo decides tú.</h2>
+  <ul style="margin-top:20px;color:#dbe3f2"><li>El acta solo cuenta lo que está en tus notas.</li><li>El manual responde lo que dicen tus documentos, también cuando se contradicen.</li><li>La bandeja llega ordenada; responder sigue siendo cosa tuya.</li></ul>
+  <p style="margin-top:22px;font-size:19px;color:#c9d3e6">Portal del curso, apps y normas: <a href="../" style="color:#9cc0ff">fborrasumh.github.io/pymia</a></p>
+  <div class="logos"><span style="font-size:16px;color:#c9d3e6">PymIA · fborrasumh.github.io/pymia</span></div>
+</section>
+
+</main>
+<div id="notes"><b>Notas</b><span id="notesTxt"></span></div>
+
+<script>
+(() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const MES = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sept.', 'oct.', 'nov.', 'dic.'];
+  const fecha = t => { const y = Math.floor(t); const m = Math.min(11, Math.floor((t - y) * 12)); return `${MES[m]} ${y}`; };
+  const num = (v, d) => v.toFixed(d).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* contadores */
+  function contar(slide) {
+    slide.querySelectorAll('[data-count]').forEach(e => {
+      const fin = +e.dataset.count, d = +(e.dataset.dec || 0), suf = e.dataset.suf || '';
+      if (reduce) { e.textContent = num(fin, d) + suf; return; }
+      const t0 = performance.now(), dur = 1500;
+      const paso = now => { const p = Math.min(1, (now - t0) / dur), v = fin * (1 - Math.pow(1 - p, 3)); e.textContent = num(v, d) + suf; if (p < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso);
+    });
+  }
+
+  /* fondo de estrellas que acelera */
+  function warp(slide, maxV) {
+    const cv = slide.querySelector('canvas.bg'); if (!cv) return {start() {}, stop() {}};
+    const ctx = cv.getContext('2d'), W = 1280, H = 720, dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+    const COL = ['#ffffff', '#5eead4', '#a78bfa', '#f472b6'];
+    const st = Array.from({length: 520}, () => ({x: (Math.random() - .5) * W, y: (Math.random() - .5) * H, z: Math.random() * W, c: COL[Math.random() * 4 | 0]}));
+    let raf = 0, v = 1.2, t0 = 0;
+    const frame = now => {
+      if (!t0) t0 = now;
+      const t = (now - t0) / 1000; v = Math.min(maxV, 1.2 + t * t * 2.2);
+      ctx.fillStyle = 'rgba(5,6,15,.32)'; ctx.fillRect(0, 0, W, H);
+      for (const s of st) {
+        const pz = s.z; s.z -= v; if (s.z < 1) { s.z = W; s.x = (Math.random() - .5) * W; s.y = (Math.random() - .5) * H; continue; }
+        const k = 280 / s.z, kp = 280 / pz, x = W / 2 + s.x * k, y = H / 2 + s.y * k, xp = W / 2 + s.x * kp, yp = H / 2 + s.y * kp;
+        ctx.strokeStyle = s.c; ctx.globalAlpha = Math.min(1, 1.4 - s.z / W); ctx.lineWidth = Math.max(.6, 2.2 - s.z / 400);
+        ctx.beginPath(); ctx.moveTo(xp, yp); ctx.lineTo(x, y); ctx.stroke();
+      }
+      ctx.globalAlpha = 1; raf = requestAnimationFrame(frame);
+    };
+    const pintaFijo = () => { ctx.fillStyle = '#05060f'; ctx.fillRect(0, 0, W, H); for (const s of st) { const k = 280 / s.z; ctx.fillStyle = s.c; ctx.globalAlpha = .7; ctx.fillRect(W / 2 + s.x * k, H / 2 + s.y * k, 1.6, 1.6); } ctx.globalAlpha = 1; };
+    pintaFijo();
+    return {start() { if (reduce) return; cancelAnimationFrame(raf); t0 = 0; raf = requestAnimationFrame(frame); }, stop() { cancelAnimationFrame(raf); }};
+  }
+
+  /* bucle de automejora */
+  function bucle(slide) {
+    const svg = slide.querySelector('svg.loop'); if (!svg) return {start() {}, stop() {}};
+    const comet = svg.querySelector('.comet'), trail = svg.querySelector('.trail'), lab = svg.querySelector('#loopN');
+    const C = 210, R = 150, N = 16, dots = [];
+    for (let k = 0; k < N; k++) dots.push(el('circle', {r: 7 - k * .38, fill: k < 6 ? '#f472b6' : '#a78bfa', opacity: (1 - k / N) * .7}, trail));
+    let raf = 0, ang = -Math.PI / 2, w = 1.8, vuelta = 0, last = 0, hist = [];
+    const pos = a => [C + R * Math.cos(a), C + R * Math.sin(a)];
+    const frame = now => {
+      const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+      const prev = ang; ang += w * dt;
+      if (Math.floor((ang + Math.PI / 2) / (2 * Math.PI)) > Math.floor((prev + Math.PI / 2) / (2 * Math.PI))) {
+        vuelta++; w = Math.min(w * 1.3, 30); lab.textContent = '×' + num(w / 1.8, w / 1.8 < 10 ? 1 : 0);
+      }
+      hist.unshift(ang); hist.length = N;
+      const [x, y] = pos(ang); comet.setAttribute('cx', x); comet.setAttribute('cy', y);
+      dots.forEach((d, k) => { const a = hist[k] ?? ang; const [dx, dy] = pos(a); d.setAttribute('cx', dx); d.setAttribute('cy', dy); });
+      raf = requestAnimationFrame(frame);
+    };
+    return {
+      start() { if (reduce) return; cancelAnimationFrame(raf); ang = -Math.PI / 2; w = 1.8; vuelta = 0; last = 0; hist = []; lab.textContent = '×1'; raf = requestAnimationFrame(frame); },
+      stop() { cancelAnimationFrame(raf); }
+    };
+  }
+
+  /* horizonte de tareas, medido y proyectado */
+  function horizonte(slide) {
+    const svg = slide.querySelector('#hz'); if (!svg) return;
+    const W = 780, H = 430, L = 92, Rm = 16, T = 14, B = 36;
+    const x0 = 2019, x1 = 2031, ymin = 0, ymax = Math.log10(3.6e7);
+    const X = t => L + (t - x0) / (x1 - x0) * (W - L - Rm);
+    const Y = s => T + (1 - (Math.log10(s) - ymin) / (ymax - ymin)) * (H - T - B);
+    const HR = 3600;
+    [[1, '1 s'], [60, '1 min'], [HR, '1 h']].forEach(([s, t]) => { el('line', {x1: L, x2: W - Rm, y1: Y(s), y2: Y(s), class: 'ax'}, svg); el('text', {x: L - 10, y: Y(s) + 4, 'text-anchor': 'end', class: 'axt'}, svg).textContent = t; });
+    const UMB = [[40 * HR, 'una semana de trabajo'], [167 * HR, 'un mes de trabajo'], [2000 * HR, 'un año de trabajo']];
+    UMB.forEach(([s, t]) => { el('line', {x1: L, x2: W - Rm, y1: Y(s), y2: Y(s), class: 'thr'}, svg); el('text', {x: L - 10, y: Y(s) + 4, 'text-anchor': 'end', class: 'thrt'}, svg).textContent = t.replace(' de trabajo', ''); });
+    for (let a = 2019; a <= 2031; a += 2) el('text', {x: X(a), y: H - 12, 'text-anchor': 'middle', class: 'axt'}, svg).textContent = a;
+    const hoy = 2026.9;
+    el('line', {x1: X(hoy), x2: X(hoy), y1: T, y2: H - B, class: 'hoyl'}, svg);
+    el('text', {x: X(hoy) + 6, y: T + 12, class: 'hoyt'}, svg).textContent = 'hoy';
+    const P = [[2019.12, 3, 'GPT-2'], [2023.2, 300, 'GPT-4'], [2025.15, 59 * 60, 'Claude 3.7 Sonnet'], [2025.88, 4.82 * HR, 'Opus 4.5'], [2026.1, 12 * HR, 'Opus 4.6'], [2026.2, 18 * HR, 'Frontera, mar. 2026']];
+    el('path', {d: 'M' + P.map(p => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' L'), class: 'meas', pathLength: 1}, svg);
+    const proj = el('path', {class: 'proj'}, svg);
+    const LB = [[10, -10, 'start', 'GPT-2'], [10, -10, 'start', 'GPT-4'], [12, 20, 'start', 'Claude 3.7 Sonnet'], [-14, 4, 'end', 'Opus 4.5'], null, [-14, -8, 'end', 'mar. 2026: 18 h']];
+    P.forEach((p, k) => {
+      el('circle', {cx: X(p[0]), cy: Y(p[1]), r: 6, class: 'pt', style: `--k:${k}`}, svg);
+      const lb = LB[k]; if (!lb) return;
+      el('text', {x: X(p[0]) + lb[0], y: Y(p[1]) + lb[1], 'text-anchor': lb[2], class: 'ptl', style: `--k:${k}`}, svg).textContent = lb[3];
+    });
+    const sx = X(2026.89), sy = Y(27 * HR);
+    el('path', {d: `M${sx} ${sy - 9} L${sx + 2.6} ${sy - 2.8} L${sx + 9} ${sy - 2.8} L${sx + 3.9} ${sy + 1.2} L${sx + 5.6} ${sy + 8} L${sx} ${sy + 4} L${sx - 5.6} ${sy + 8} L${sx - 3.9} ${sy + 1.2} L${sx - 9} ${sy - 2.8} L${sx - 2.6} ${sy - 2.8} Z`, class: 'star'}, svg);
+    el('text', {x: sx + 14, y: sy + 22, class: 'ptl', style: 'fill:#fbbf24'}, svg).textContent = 'TH2: 27 h';
+    const pulse = el('circle', {r: 6, class: 'pulse'}, svg);
+    const out = slide.querySelector('#hzOut'), inp = slide.querySelector('#hzD'), dv = slide.querySelector('#hzDv');
+    const t0 = 2026.2, s0 = 18 * HR;
+    function pinta(D) {
+      dv.textContent = num(D, 1);
+      const pts = []; let t = t0;
+      for (; t <= x1; t += .02) { const s = s0 * Math.pow(2, (t - t0) * 12 / D); if (s > 3.6e7) break; pts.push(`${X(t).toFixed(1)} ${Y(s).toFixed(1)}`); }
+      proj.setAttribute('d', 'M' + pts.join(' L'));
+      const [lx, ly] = pts[pts.length - 1].split(' '); pulse.setAttribute('cx', lx); pulse.setAttribute('cy', ly);
+      out.innerHTML = UMB.map(([s, txt]) => { const tt = t0 + Math.log2(s / s0) * D / 12; return `<div><span>${txt[0].toUpperCase() + txt.slice(1)}</span><b>${tt < hoy ? 'ya, según la tendencia' : fecha(tt)}</b></div>`; }).join('');
+      slide.querySelectorAll('.hzbtn button').forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.d - D) < .05));
+    }
+    inp.addEventListener('input', () => pinta(+inp.value));
+    slide.querySelectorAll('.hzbtn button').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.d; pinta(+b.dataset.d); }));
+    pinta(3.6);
+  }
+
+  /* previsiones de Metaculus */
+  function previsiones(slide) {
+    const svg = slide.querySelector('#fc'); if (!svg) return;
+    const W = 620, H = 400, L = 56, Rm = 18, T = 18, B = 40;
+    const x0 = 2021.8, x1 = 2027.2, y0 = 2025, y1 = 2060;
+    const X = t => L + (t - x0) / (x1 - x0) * (W - L - Rm), Y = a => T + (1 - (a - y0) / (y1 - y0)) * (H - T - B);
+    for (let a = 2030; a <= 2060; a += 10) { el('line', {x1: L, x2: W - Rm, y1: Y(a), y2: Y(a), class: 'ax'}, svg); el('text', {x: L - 8, y: Y(a) + 4, 'text-anchor': 'end', class: 'axt'}, svg).textContent = a; }
+    for (let a = 2022; a <= 2027; a++) el('text', {x: X(a), y: H - 14, 'text-anchor': 'middle', class: 'axt'}, svg).textContent = a;
+    el('text', {x: L, y: T - 4, class: 'axt'}, svg).textContent = 'Año previsto para la primera IA general';
+    const P = [[2022.3, 2057, 'previsión de 2022'], [2023.3, 2031.8, 'previsión de 2023'], [2026.1, 2033, 'feb. 2026'], [2026.8, 2030.9, 'oct. 2026']];
+    el('path', {d: 'M' + P.map(p => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' L'), class: 'fcl', pathLength: 1}, svg);
+    const LB = [[14, -4, 'start', '2057', 'previsión de 2022'], [14, 34, 'start', '2031', 'previsión de 2023'], [-14, -30, 'end', '2033', 'feb. 2026'], [-6, 40, 'end', 'dic. 2030', 'oct. 2026']];
+    P.forEach((p, k) => {
+      const [dx, dy, an, big, sm] = LB[k];
+      el('circle', {cx: X(p[0]), cy: Y(p[1]), r: 7, class: 'fcp', style: `--k:${k}`}, svg);
+      el('text', {x: X(p[0]) + dx, y: Y(p[1]) + dy, 'text-anchor': an, class: 'fct', style: `--k:${k}`}, svg).textContent = big;
+      el('text', {x: X(p[0]) + dx, y: Y(p[1]) + dy + 17, 'text-anchor': an, class: 'fcs', style: `--k:${k}`}, svg).textContent = sm;
+    });
+  }
+
+  /* registro y ciclo de vida */
+  const vivos = new Map();
+  document.querySelectorAll('.slide[data-fx]').forEach(s => {
+    const t = s.dataset.fx;
+    if (t === 'warp') vivos.set(s, warp(s, 34));
+    else if (t === 'warp2') vivos.set(s, warp(s, 9));
+    else if (t === 'loop') vivos.set(s, bucle(s));
+    else if (t === 'horizon') horizonte(s);
+    else if (t === 'forecast') previsiones(s);
+  });
+  document.addEventListener('slide:enter', e => { const s = e.detail.el; contar(s); const v = vivos.get(s); if (v) v.start(); });
+  document.addEventListener('slide:leave', e => { const v = vivos.get(e.detail.el); if (v) v.stop(); });
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const S = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  let i = 0;
+
+  /* pie con número y notas también visibles en modo lectura */
+  S.forEach((s, k) => {
+    const f = document.createElement('div'); f.className = 'foot'; f.textContent = `${k + 1} / ${S.length}`; s.appendChild(f);
+    const n = s.querySelector('aside.notes');
+    if (n) { const d = document.createElement('div'); d.className = 'nota-lectura'; d.textContent = n.textContent; s.appendChild(d); }
+  });
+
+  const lectura = () => window.innerWidth < 820 || (window.innerHeight < 430 && window.innerWidth < 1000);
+  function fit() {
+    document.body.classList.toggle('lectura', lectura());
+    if (lectura()) return;
+    const sc = Math.min(window.innerWidth / 1280, (window.innerHeight - 8) / 720);
+    stage.style.transform = `translate(-50%, -50%) scale(${sc})`;
+  }
+  function go(n) {
+    const prev = i;
+    i = Math.max(0, Math.min(S.length - 1, n));
+    stage.classList.toggle('atras', i < prev);
+    S.forEach((s, k) => s.classList.toggle('on', k === i));
+    document.getElementById('count').textContent = `${i + 1} / ${S.length}`;
+    document.getElementById('prog').style.width = `${(i + 1) / S.length * 100}%`;
+    const nt = S[i].querySelector('aside.notes');
+    document.getElementById('notesTxt').textContent = nt ? nt.textContent : 'Sin notas en esta diapositiva.';
+    if (prev !== i) document.dispatchEvent(new CustomEvent('slide:leave', {detail: {el: S[prev]}}));
+    document.dispatchEvent(new CustomEvent('slide:enter', {detail: {el: S[i]}}));
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+  }
+  const notas = () => document.body.classList.toggle('notas');
+  const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); };
+
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('select, input, textarea') || lectura()) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(S.length - 1);
+    else if (e.key.toLowerCase() === 'n') notas();
+    else if (e.key.toLowerCase() === 'f') full();
+  });
+  let x0 = null;
+  document.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+  document.addEventListener('touchend', e => {
+    if (x0 === null || lectura()) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+  });
+  document.getElementById('prev').onclick = () => go(i - 1);
+  document.getElementById('next').onclick = () => go(i + 1);
+  document.getElementById('bNotas').onclick = notas;
+  document.getElementById('bFull').onclick = full;
+  window.addEventListener('resize', fit);
+
+  fit();
+  go(Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+})();
+</script>
+</body>
+</html>

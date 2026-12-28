@@ -13,6 +13,8 @@ Portal del curso PymIA: 10 horas en 4 sesiones de 2,5 h para pymes. Español, in
 | 3 · Jugar en Europa | Internacionalización y financiación de la I+D+i | InternacionalIA, GrantWriter (modo empresa), Autoresearch2 · CulturIA (opcional) |
 | 4 · La cantera | Cada participante crea su propia app | ProcesIA |
 
+**Materiales:** presentaciones en `sesion1/` a `sesion4/` y material de prácticas (empresa ficticia) en `kit/`, un zip por cada sesión de la 2 a la 4.
+
 **Matrícula: 50 €.**
 
 Cada pyme facilita a sus trabajadores una clave de API (OpenAI, Google Gemini o Anthropic Claude: todas las apps admiten los tres proveedores), con límite de gasto.
